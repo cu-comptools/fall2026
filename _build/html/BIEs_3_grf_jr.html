@@ -28,11 +28,11 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -509,8 +509,8 @@ where <span class="math notranslate nohighlight">\(\hat n\)</span> is the outwar
 <div class="hint admonition">
 <p class="admonition-title">Theorem: GRF</p>
 <p>For <span class="math notranslate nohighlight">\(u\in C^2(\overline\Omega)\)</span> that is harmonic in <span class="math notranslate nohighlight">\(\Omega\)</span>,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-25ed3860-47df-451a-8b0c-db0f1a0e1860">
-<span class="eqno">(40)<a class="headerlink" href="#equation-25ed3860-47df-451a-8b0c-db0f1a0e1860" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-47fed4a2-b47c-4b24-afab-a8f6ca3dcca5">
+<span class="eqno">(40)<a class="headerlink" href="#equation-47fed4a2-b47c-4b24-afab-a8f6ca3dcca5" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \int_{\partial\Omega}\left[
 \Phi(x,y)u_n(y)
 -\frac{\partial\Phi}{\partial n_y}(x,y)u(y)
@@ -545,7 +545,8 @@ R=\Omega\setminus\overline{B(x,r)}.
 -\Phi(x,y)u_n(y)\right]ds_y.
 \]</div>
 <p>The boundary of <span class="math notranslate nohighlight">\(R\)</span> consists of the original boundary <span class="math notranslate nohighlight">\(\partial\Omega\)</span> and the inner circle <span class="math notranslate nohighlight">\(\partial B(x,r)\)</span>. On the inner circle, the outward normal to <span class="math notranslate nohighlight">\(R\)</span> points towards the inside of the disc <span class="math notranslate nohighlight">\(B\)</span>, i.e. towards <span class="math notranslate nohighlight">\(x\)</span>.</p>
-<p><img alt="Figure 14.1. Interior point: the punctured domain  and its inward-facing normal on the circular hole." src="_images/ch14_case_interior.svg" /></p>
+<a class="reference internal image-reference" href="_images/ch14_case_interior.svg"><img alt="_images/ch14_case_interior.svg" class="align-center" src="_images/ch14_case_interior.svg" style="width: 65%;" />
+</a>
 <p>Writing the integral over the boundary or <span class="math notranslate nohighlight">\(R\)</span> as a sum of two integrals over <span class="math notranslate nohighlight">\(\delta \Omega\)</span> and <span class="math notranslate nohighlight">\(\delta B\)</span>, and moving the <span class="math notranslate nohighlight">\(\partial\Omega\)</span> contribution to the other side gives</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -586,7 +587,8 @@ R=\Omega\setminus\overline{B(x,r)},\qquad
 \]</div>
 </p>
 <p>The boundary of <span class="math notranslate nohighlight">\(R\)</span> is now composed of a truncated portion of <span class="math notranslate nohighlight">\(\partial\Omega\)</span> and the circular arc <span class="math notranslate nohighlight">\(\partial B'\)</span>.</p>
-<p><img alt="Figure 14.2. Boundary point: removing a small disk produces an inner arc approaching a semicircle as ." src="_images/ch14_case_boundary.svg" /></p>
+<a class="reference internal image-reference" href="_images/ch14_case_boundary.svg"><img alt="_images/ch14_case_boundary.svg" class="align-center" src="_images/ch14_case_boundary.svg" style="width: 65%;" />
+</a>
 <p>We can apply the same argument as before, with the integral over <span class="math notranslate nohighlight">\(\delta B\)</span> replaced by the integral over <span class="math notranslate nohighlight">\(\partial B'_r\)</span>. Since the boundary is smooth at <span class="math notranslate nohighlight">\(x\)</span>, the angle subtended by this arc approaches <span class="math notranslate nohighlight">\(\pi\)</span> as <span class="math notranslate nohighlight">\(r\to0^+\)</span> (i.e., <span class="math notranslate nohighlight">\(\delta B\)</span> approaches a semicircle as <span class="math notranslate nohighlight">\(B\)</span> shrinks). Therefore,</p>
 <div class="math notranslate nohighlight">
 \[
@@ -613,7 +615,8 @@ R=\Omega\setminus\overline{B(x,r)},\qquad
 \int_{\partial\Omega}
 \left[\Phi(x,y)u_n(y)-\frac{\partial\Phi}{\partial n_y}(x,y)u(y)\right]ds_y=0.
 \]</div>
-<p><img alt="Figure 14.3. Exterior evaluation point:  and the fundamental solution is smooth throughout the domain." src="_images/ch14_case_exterior_revised.svg" /></p>
+<a class="reference internal image-reference" href="_images/ch14_case_exterior_revised.svg"><img alt="_images/ch14_case_exterior_revised.svg" class="align-center" src="_images/ch14_case_exterior_revised.svg" style="width: 65%;" />
+</a>
 </section>
 <section id="consequences-for-harmonic-functions">
 <h2>14.3 Consequences for harmonic functions<a class="headerlink" href="#consequences-for-harmonic-functions" title="Link to this heading">#</a></h2>
@@ -748,10 +751,11 @@ u^\pm(x)=\lim_{h\to0^+}u(x\pm h\hat n_x).
 u_n^\pm(x)=\lim_{h\to0^+}
 \hat n_x\cdot\nabla u(x\pm h\hat n_x).
 \]</div>
-<p><img alt="Figure 14.4. The exterior trace  and interior trace  approach a boundary point along  and , respectively." src="_images/ch14_boundary_traces.svg" /></p>
+<a class="reference internal image-reference" href="_images/ch14_boundary_traces.svg"><img alt="_images/ch14_boundary_traces.svg" class="align-center" src="_images/ch14_boundary_traces.svg" style="width: 65%;" />
+</a>
 <p>Now assume <span class="math notranslate nohighlight">\(\partial\Omega\)</span> is a sufficiently smooth closed curve and the densities <span class="math notranslate nohighlight">\(\sigma\)</span> and <span class="math notranslate nohighlight">\(\tau\)</span> have enough regularity for the above limits to exist. Define <span class="math notranslate nohighlight">\(u=S\sigma\)</span> and <span class="math notranslate nohighlight">\(v=D\tau\)</span>. Then the exterior and interior limits of the SLP, DLP as follows.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-45239071-f5c1-4978-8dcd-0f0cd7b564ce">
-<span class="eqno">(41)<a class="headerlink" href="#equation-45239071-f5c1-4978-8dcd-0f0cd7b564ce" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2c84cecf-1565-4293-a9c4-65ed79aa6479">
+<span class="eqno">(41)<a class="headerlink" href="#equation-2c84cecf-1565-4293-a9c4-65ed79aa6479" title="Permalink to this equation">#</a></span>\[\begin{align}
 u^\pm(x)&amp; =\int_{\partial\Omega}\Phi(x,y)\sigma(y)\,ds_y.\\
 u_n^\pm(x)&amp; =\int_{\partial\Omega}
 \frac{\partial\Phi}{\partial n_x}(x,y)\sigma(y)\,ds_y
@@ -759,8 +763,8 @@ u_n^\pm(x)&amp; =\int_{\partial\Omega}
 \end{align}\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\partial/\partial n_x\)</span> denotes differentiation with respect to the <em>evaluation</em> variable <span class="math notranslate nohighlight">\(x\)</span>, along the normal <span class="math notranslate nohighlight">\(\hat n_x\)</span>, i.e. <span class="math notranslate nohighlight">\(\partial \Phi/\partial n_x = n_x \cdot \nabla_x \Phi(x, y).\)</span>
 The normal derivatives of the SLP and DLP admit the following limits,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-59918c81-4e2a-4494-99e2-6229f76d1a13">
-<span class="eqno">(42)<a class="headerlink" href="#equation-59918c81-4e2a-4494-99e2-6229f76d1a13" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-569253dc-90b4-406c-9d81-27dcb78c55ff">
+<span class="eqno">(42)<a class="headerlink" href="#equation-569253dc-90b4-406c-9d81-27dcb78c55ff" title="Permalink to this equation">#</a></span>\[\begin{align}
 v^\pm(x)&amp;=\int_{\partial\Omega}
 \frac{\partial\Phi}{\partial n_y}(x,y)\tau(y)\,ds_y
 \pm\frac12\tau(x).\\

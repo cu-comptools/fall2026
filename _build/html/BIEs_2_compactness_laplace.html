@@ -28,11 +28,11 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -616,7 +616,8 @@ u_n-u&amp;=(I-K_n)^{-1}(K_n-K)u.
 \Delta u=0\qquad\text{in }\Omega.
 \]</div>
 <p>We will use <span class="math notranslate nohighlight">\(\hat n\)</span> to denote the <strong>outward unit normal</strong> on <span class="math notranslate nohighlight">\(\partial\Omega\)</span>; its length is <span class="math notranslate nohighlight">\(1\)</span>.</p>
-<a class="reference internal image-reference" href="_images/bies2_domain_normals.pdf"><img alt="_images/bies2_domain_normals.pdf" class="align-center" src="_images/bies2_domain_normals.pdf" style="width: 65%;" /></a>
+<a class="reference internal image-reference" href="_images/bies2_domain_normals.pdf"><img alt="_images/bies2_domain_normals.pdf" class="align-center" src="_images/bies2_domain_normals.pdf" style="width: 65%;" />
+</a>
 <section id="the-two-dimensional-fundamental-solution">
 <h3>13.4.1 The two-dimensional fundamental solution<a class="headerlink" href="#the-two-dimensional-fundamental-solution" title="Link to this heading">#</a></h3>
 <p>Consider the function</p>
@@ -666,8 +667,8 @@ h(x)=\frac12\ln(x_1^2+x_2^2).
 <p>In particular, <span class="math notranslate nohighlight">\(\Phi\)</span> is harmonic away from the source, but singular at <span class="math notranslate nohighlight">\(x=y\)</span>. The following plot shows the level sets of <span class="math notranslate nohighlight">\(\Phi\)</span> surrounding a source point.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.20</span><span class="p">])</span>  <span class="c1"># source location</span>
 <span class="n">x1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
