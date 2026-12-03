@@ -196,6 +196,7 @@
 <li class="toctree-l1"><a class="reference internal" href="ODEs_4_nonlinear_oscillations.html">11. ODEs IV: Nonlinear oscillations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="BIEs_1_introduction_nystrom.html">12. BIEs I: Introduction and Nystrom discretization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="BIEs_2_compactness_laplace.html">13. BIEs II: Compactness and the Laplace equation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="BIEs_3_grf_jr.html">14. BIEs III: Green’s representation formula and jump relations</a></li>
 </ul>
 
     </div>
@@ -451,8 +452,8 @@ document.write(`
 <div><p>An ODE is stiff if the stepsize of a numerical method solving it depends not only on the smoothness of the solution, but is limited by stability.</p>
 </div></blockquote>
 <p>Most explicit methods indeed perform poorly when applied to stiff systems. To demonstrate, we look at the following IVP,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-926ba81e-ad4a-4893-8910-796ee19bb63e">
-<span class="eqno">(20)<a class="headerlink" href="#equation-926ba81e-ad4a-4893-8910-796ee19bb63e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5e210fdd-b35e-4ea8-9545-2656373f07f1">
+<span class="eqno">(20)<a class="headerlink" href="#equation-5e210fdd-b35e-4ea8-9545-2656373f07f1" title="Permalink to this equation">#</a></span>\[\begin{align}
 u' &amp;= u^2 - u^3, \quad t \in (0, \tfrac{2}{\delta}), \\
 u(0) &amp;= \delta,
 \end{align}\]</div>
