@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in,top=1.05in,bottom=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{bibentry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{lastpage}
+\usepackage{listings} % For code blocks
+%\usepackage{newtxtext,newtxmath}
+
+\definecolor{accent}{HTML}{274C77}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{42pt}
+\setlength{\headsep}{18pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+  \begin{minipage}[t]{0.56\textwidth}
+  \textbf{CSCI 5526}\\[-1pt]
+  Computational Tools for Multiscale Problems
+  \end{minipage}}
+\fancyhead[R]{%
+  \begin{minipage}[t]{0.38\textwidth}\raggedleft
+  \today\\[-1pt]
+  \textbf{Due:} 11/12/2026 2pm
+  \end{minipage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+% Number only; no "Problem x" heading.
+\newcommand{\problem}[1]{\vspace{0.6em}\noindent{\large\bfseries #1.}\hspace{0.45em}}
+
+% Uniform blank response area after every problem.
+\newcommand{\answerspace}{\par\vspace{3.5in}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{25}{30}\selectfont\bfseries Problem Set 10}\par
+  \vspace{0.35em}
+  {\large\color{gray!75!black}Oscillatory ODEs II: nonlinear}
+\end{center}
+\vspace{0.75em}
+
+\problem{1}
+This problem set asks you to implement part of the method described in~\cite{numpl}.
+
+Consider the Duffing oscillator
+\begin{equation}
+    \ddot q+q+\varepsilon q^3=0,\qquad
+    q(0)=1,\quad \dot q(0)=0,\qquad \varepsilon=0.1.
+\end{equation}
+Writing $p=\dot q$ and rescaling time by $\tau=\omega t$ gives
+\begin{equation}\label{eq:scaled}
+    \omega x'(\tau)=F(x(\tau)),\qquad
+    x=\begin{pmatrix}q\\p\end{pmatrix},\qquad
+    F(x)=\begin{pmatrix}p\\-q-\varepsilon q^3\end{pmatrix},
+\end{equation}
+where $'$ denotes differentiation with respect to $\tau$. We seek a
+$2\pi$-periodic solution $x(\tau)$ and its frequency $\omega$. We have the initial estimate for the solution
+\begin{equation}\label{eq:initial}
+    \omega_0=1,\qquad
+    x_0(\tau)=\begin{pmatrix}\cos\tau\\-\sin\tau\end{pmatrix}.
+\end{equation}
+The Duffing oscillator has a non-isolated family of periodic orbits
+(its trajectories conserve the Hamiltonian, or energy). As per the paper, this
+means that the correction satisfies $\delta x(0) = y(0)=0$.
+
+
+\begin{enumerate}[label=\alph*)]
+\item{
+Given a $2\pi$-periodic approximation $x_i(\tau)$ and a frequency
+$\omega_i$, define
+\begin{equation}\label{eq:residual}
+    r_i(\tau)=F(x_i(\tau))-\omega_i x_i'(\tau),\qquad
+    A_i(\tau)=\frac{\partial F(x)}{\partial x}\Bigg|_{x_i(\tau)}.
+\end{equation}
+To first order,
+\begin{equation}\label{eq:correction}
+    \omega_i y_i'=A_i y_i+r_i-\delta\omega_i\,x_i',
+    \qquad y_i(0)=0.
+\end{equation}
+Write down $A_i$ explicitly. 
+Write code that lets you call a Runge--Kutta method for solving the two initial-value problems
+\begin{equation}\label{eq:ivps}
+\begin{aligned}
+    \omega_i u_i'&=A_i u_i+r_i, & u_i(0)&=0,\\
+    \omega_i v_i'&=A_i v_i+x_i', & v_i(0)&=0.
+\end{aligned}
+\end{equation}
+Explain briefly why minimizing the correction at the period,
+$\|y_i(2\pi)\|_2$, amounts to choosing
+\begin{equation}\label{eq:domega}
+    \delta\omega_i=
+    \frac{v_i(2\pi)^T u_i(2\pi)}{v_i(2\pi)^T v_i(2\pi)}.
+\end{equation}
+}
+\item{
+Use $N=33$ equally spaced nodes
+$\tau_j=2\pi j/N$, $j=0,\ldots,N-1$.
+For sampled values of a real $2\pi$-periodic function $g$, write code that computes
+the Fourier coefficients $\widehat g_k$ using numpy.fft.fft (with the
+appropriate normalization).
+Write a Python function that evaluates both the trigonometric interpolant
+and its derivative at arbitrary points $\tau$, using
+\begin{equation}\label{eq:fft}
+    g_N(\tau)=\sum_k \widehat g_k e^{ik\tau},\qquad
+    g_N'(\tau)=\sum_k ik\,\widehat g_k e^{ik\tau}.
+\end{equation}
+You may use numpy.fft.fftfreq to obtain the integer Fourier
+modes $k$ in FFT order. Test your code on known functions.
+}
+\item{
+Use the Fourier interpolants from part (b) to evaluate $x_0$ and
+$x_0'$ whenever needed. Solve the two IVPs with a tight relative and absolute tolerance.
+Use \eqref{eq:domega} to compute $\delta\omega_0$, then set
+\begin{equation}\label{eq:update}
+    \omega_1=\omega_0+\delta\omega_0,\qquad
+    x_1(\tau)=x_0(\tau)+u_0(\tau)-\delta\omega_0 v_0(\tau).
+\end{equation}
+Evaluate $x_1$ on the Fourier grid and compute its FFT coefficients.
+Compare your result for $\omega_1$ with the first iteration in Table~1
+of the paper (they should match).
+}
+\item{ BONUS: Write code that repeats part c), replacing $(x_0,\omega_0)$ with
+$(x_i,\omega_i)$ at each step, until $\mathcal{R}_i<10^{-10}$.
+$\mathcal{R}_i$ is the maximum componentwise residual evaluated on the Fourier grid, defined as
+\begin{equation}\label{eq:error}
+    \mathcal{R}_i=\max_{0\le j<N}
+    \bigl\|F(x_i(\tau_j))-\omega_i x_i'(\tau_j)\bigr\|_\infty.
+\end{equation}
+
+At each iteration, represent $x_i$ by its Fourier interpolant. Print $i$, $\omega_i$,
+and $\mathcal{R}_i$, and comment on the observed rate of convergence (compare it to the paper!).
+}
+\end{enumerate}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in,top=1.05in,bottom=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{bibentry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{lastpage}
+\usepackage{listings} % For code blocks
+%\usepackage{newtxtext,newtxmath}
+
+\definecolor{accent}{HTML}{274C77}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{42pt}
+\setlength{\headsep}{18pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+  \begin{minipage}[t]{0.56\textwidth}
+  \textbf{CSCI 5526}\\[-1pt]
+  Computational Tools for Multiscale Problems
+  \end{minipage}}
+\fancyhead[R]{%
+  \begin{minipage}[t]{0.38\textwidth}\raggedleft
+  \today\\[-1pt]
+  \textbf{Due:} 12/01/2026 2pm
+  \end{minipage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+% Number only; no "Problem x" heading.
+\newcommand{\problem}[1]{\vspace{0.6em}\noindent{\large\bfseries #1.}\hspace{0.45em}}
+
+% Uniform blank response area after every problem.
+\newcommand{\answerspace}{\par\vspace{3.5in}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{25}{30}\selectfont\bfseries Problem Set 11}\par
+  \vspace{0.35em}
+  {\large\color{gray!75!black}BIEs I: Nystrom and fundamental solution}
+\end{center}
+\vspace{0.75em}
+
+\problem{1}
+Code up the 1D Nystrom method in a way that allows you to switch easily between different quadrature schemes (e.g. by setting a switch variable at the start of your code). Apply it to the second-kind Fredholm equation
+
+$$u(t)+ e^{ts}u(s)\mathrm{d}s = e^t+\frac{1}{t+1}(e^{t+1} - 1) \quad \text{for } t \in [0,1] $$
+
+which you can check has unique solution $u(t) = e^t$.
+
+As a reminder, below is a summary of the Nystrom method.
+
+Solve the integral equation
+$$ u(t) - \int_a^b K(t, s)u(s)\mathrm{d}s = f(t) \quad \text{for} \quad t \in [a, b],$$
+i.e.
+$$ (I - K)u = f.$$
+
+Approximate function $u(t)$ by another function $u_n(t)$ which obeys
+$$ u_n(t) - \sum_{j=1}^n w_j K(t, s_j) u_n(s_j) = f(t), $$
+i.e.
+$$ (I - K_n)u_n = f $$
+where the integral has been replaced with a quadrature formula, and the kernel with a rank-$n$ operator.
+
+Then the values of $u_n(t)$ at the nodes $s_i$, $u_i^{(n)} := u_n(s_i), \; i = 1, 2, \ldots n$, satisfy the linear system
+$$ \forall i = 1, \ldots, n \quad u_i^{(n)} - \sum_{j=1}^{n} w_j K(s_i, s_j) u_j^{(n)} = f(s_i), $$
+i.e.
+$$ (I - A)\vec{u}^{(n)} = \vec{f}, $$
+with $A_{ij} = K(s_i, s_j) w_j$. Then if any vector $\{ u_i\}_{i=1}^{n}$ solves the above system, then $u_n(t)$ at any $t$ may be reconstructed as
+$$u_n(t) = f(t) + \sum_{j=1}^{n} w_j K(t, s_i) u_j^{(n)}.$$
+
+\begin{enumerate}[label=\alph*)]
+\item Produce plots that show the convergence vs N, the number of nodes, of the maximum error magnitude in $u$ over the nodes, for the two schemes:
+    \begin{enumerate}
+    \item composite trapezoid, and
+    \item Gaussian quadrature.
+    \end{enumerate}
+   Categorize the convergence in each case and relate it to that of the quadrature scheme. What $N$ is required in each case to reach an error smaller than $10^{-5}$?
+\item How does the condition number of the linear system you are solving change with $N$? (You don’t need to plot this, just describe).
+\item At $N = 5$ for Gaussian quadrature, produce a plot of the difference between the Nystrom interpolated solution function $u_n(t)$ and the exact solution, on a fine grid on the interval $[0,1]$. (Don’t show the two functions, just subtract them). Overlay the errors at just the 5 nodes onto your graph as blobs. Is the true error sup norm of the solution reflected by the maximum error magnitude in $u$ over the nodes, as you assumed in the part a)?
+\end{enumerate}
+
+\problem{2}
+The fundamental solution to Laplace's equation,
+
+$$ \Delta_x u = 0 \quad \text{in }\Omega $$
+
+is 
+
+$$ \Phi(x, y) = \frac{1}{2\pi}\ln \frac{1}{|x - y|}, $$
+
+where $x$ and $y$ are both vectors ($x, y \in \mathbb{R}^2$), $y$ denoting the position of a point charge, and $x$ being our position in the plane.
+
+It has directional derivative
+
+$$ \frac{\partial \Phi}{\partial n_y} := \vec{n} \cdot \nabla_y \Phi(x, y) = \frac{1}{2\pi}\frac{\vec{n} \cdot (\vec{x} - \vec{y})}{|x - y|^2} $$
+
+This question examines the fundamental solution of Laplace's equation in 2D.
+\begin{enumerate}[label=\alph*)]
+\item Make a function which returns $\frac{\partial \Phi(x,y)}{\partial n_y}$, the derivative with respect to source location in the direction $n_y$, given vectors $x, y \in \mathbb{R}^2$ and a unit vector $n_y\in \mathbb{R}^2$. Generalize your routine so that it handles multiple $x$ vectors (e.g. a 2-by-n matrix of coordinates of $n$ such vectors), and returns the corresponding list of outputs. (Be sure to test it on known inputs!) 
+\item Use the above to produce a contour plot of $\frac{\partial \Phi(x,y)}{\partial n_y}$ for $y = (0.5,-0.2)$, $n_y = (1/2,\sqrt{3}/2)$ for $x$ varying over the square $[-1,1]^2$. 
+\end{enumerate}
+
+\problem{3}
+This questions sets up the "geometry processing" for closed curves in the plane (we'll solve PDE-s on the interior and exterior of them later).
+
+You are given a polar curve given by a $2\pi$-periodic function $R: \mathbb{R} \to \mathbb{R}^+$ and its derivative function $R'$.
+\begin{enumerate}[label=\alph*]
+\item In terms of the functions $R$ and $R'$, make functions of $s$ (inline ones may do) returning the vector $z(s)$, the speed $|z'(s)|$, and the unit-length normal vector $n(s)$.
+\item Given $M$, the number of equispaced periodic trapezoid nodes, use the above to fill a $2 \times M$ array of boundary nodes $y_j = z(s_j)$, a similar array of normals $n_j$ , and a $1 \times M$ array of speeds $p_j$.
+\item For the choice $R(s) = 1 + 0.3 \cos(3s)$ and $M = 30$, use the above arrays to produce a plot of the boundary nodes as blobs, with each surface normal plotted as a little line with its tail at its own boundary node. Hint: It should look like a hairy amoeba. Use an equal aspect ratio for the axes; so that right angles look like they should. Debug if not.
+\end{enumerate}
+
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in,top=1.05in,bottom=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{lastpage}
+%\usepackage{newtxtext,newtxmath}
+
+\definecolor{accent}{HTML}{274C77}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{42pt}
+\setlength{\headsep}{18pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+  \begin{minipage}[t]{0.56\textwidth}
+  \textbf{CSCI 5526}\\[-1pt]
+  Computational Tools for Multiscale Problems
+  \end{minipage}}
+\fancyhead[R]{%
+  \begin{minipage}[t]{0.38\textwidth}\raggedleft
+  \today\\[-1pt]
+  \textbf{Due:} -
+  \end{minipage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+% Number only; no "Problem x" heading.
+\newcommand{\problem}[1]{\vspace{0.6em}\noindent{\large\bfseries #1.}\hspace{0.45em}}
+
+% Uniform blank response area after every problem.
+\newcommand{\answerspace}{\par\vspace{3.5in}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{25}{30}\selectfont\bfseries Problem Set 6}\par
+  \vspace{0.35em}
+  {\large\color{gray!75!black}Smooth quadrature}
+\end{center}
+\vspace{0.75em}
+
+\problem{1}
+This question takes you through deriving the weights of simple Gaussian quadrature.
+
+Consider integration on $[-1, 1]$. We fix $n = 2$, i.e. 3 nodes. Choosing nodes $x_0 = -1$, $x_1 = 0$, $x_2 = 1$, we have the Newton--Cotes quadrature
+$$ Q_2(f) = \sum_{k = 0}^2 w_k f(x_k), \quad \text{with } w_0 = w_2 = 1/3, \; w_1 = 4/3. $$
+This integrates degree-2 polynomials exactly.
+
+\begin{itemize}
+\item Explain why this happens to integrate $x^m$ for $m$ odd, exactly, too.
+\item Now allow nodes to move inwards from $\pm 1$, i.e. $x_0 = - \alpha$, $x_1 = 0$, $x_2 = \alpha$, and choose $w_0 = w_2 = \beta.$ Use degree-0 exact integration to fix $w_1$.
+\item Write down the exactness conditions for degree-2 and degree-4 polynomials.
+\item Solve these for $\alpha$ and $\beta$.
+\item Up to what polynomial order is integrated exactly now? What's the maximum degree of polynomials integrated exactly by Gaussian quadrature, and how does this compare? (Hint: you can use [DLMF, Chapter 3.5](https://dlmf.nist.gov/).) Comment on (and explain) the (dis-)agreement.
+\end{itemize}
+\answerspace
+
+\end{document}

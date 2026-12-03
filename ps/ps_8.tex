@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in,top=1.05in,bottom=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{lastpage}
+\usepackage{listings} % For code blocks
+%\usepackage{newtxtext,newtxmath}
+
+\definecolor{accent}{HTML}{274C77}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{42pt}
+\setlength{\headsep}{18pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+  \begin{minipage}[t]{0.56\textwidth}
+  \textbf{CSCI 5526}\\[-1pt]
+  Computational Tools for Multiscale Problems
+  \end{minipage}}
+\fancyhead[R]{%
+  \begin{minipage}[t]{0.38\textwidth}\raggedleft
+  \today\\[-1pt]
+  \textbf{Due:} 10/13/2026 2pm
+  \end{minipage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+% Number only; no "Problem x" heading.
+\newcommand{\problem}[1]{\vspace{0.6em}\noindent{\large\bfseries #1.}\hspace{0.45em}}
+
+% Uniform blank response area after every problem.
+\newcommand{\answerspace}{\par\vspace{3.5in}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{25}{30}\selectfont\bfseries Problem Set 8}\par
+  \vspace{0.35em}
+  {\large\color{gray!75!black}Spectral collocation}
+\end{center}
+\vspace{0.75em}
+
+\problem{1}
+You'll solve 
+$$ u'' + \omega^2 u = 0, \quad u(-1) = 1, \quad u'(-1) = 0, \quad t \in [-1, 1], $$
+which corresponds to a ``simple harmonic oscillator'' (the motion of a mass on
+a spring) with constant frequency $\omega = 100$.
+\begin{enumerate}[label=\alph*)]
+\item{First, write a function \texttt{f\_ivp(t, u)} that encodes this ODE as a
+system of first-order ODEs and returns the derivative of the vector of
+unknowns, \texttt{u}. Take a look at the codes on the course website -- see how
+the functions have a ``docstring'', i.e.\ a couple of lines following the
+function declaration that explain what the function does? In this exercise,
+write a docstring like the one below for each of your functions, except any
+inline (\texttt{lambda}) ones.
+\begin{lstlisting}[language=Python]
+def example_fun(x):
+    """
+    This is the first part of the docstring. It explains what the function
+    does. Then the next parts list the inputs and outputs of the function,
+    specifying their type, shape, and a short definition for each.
+
+    Parameters
+    ----------
+    x : np.array<double>
+        A vector of length n that we'll do something with.
+
+    Returns
+    -------
+    y : double
+        Some exciting number. 
+    """
+    <Some cool function here involving x and y>
+    return y
+\end{lstlisting}
+}
+\item Then define the initial conditions and solution interval. Call
+\texttt{scipy.integrate.solve\_ivp} or a similar method (that uses a default
+Runge--Kutta solver) to solve the IVP to about 6 digits of accuracy. Think
+about whether it makes sense to set a relative tolerance, an absolute
+tolerance, or both. 
+\item Time the solution and print the result.
+\item Now we'll solve the IVP with a spectral collocation method. Write down
+the discretized version of the ODE, then the whole IVP (i.e., augmented with
+the initial conditions) using the differentiation matrix $D$. 
+\item Using the \texttt{chebD} function from the notes, write a function
+\texttt{solve(n)} that encodes the discretized ODE and initial conditions with
+($n+1$)-node collocation, and solves the resulting (rectangular) linear system
+with \texttt{numpy}'s least squares method. (This function needs to have a nice
+docstring.)
+\item Write a function \texttt{solve\_spectral(tol)} that takes in an absolute
+tolerance \texttt{tol}, and calls \texttt{solve(n)} with double the \texttt{n}
+on each iteration, until it either reaches $n = 256$ or the solution $u$ (the
+first element of the unknown vector) at the end of the solution interval until
+it converges to within the absolute tolerance. (Compare it to the solution from
+the previous iteration.)
+\item Time this method as well. Comment on how it compares to the Runge--Kutta
+method you called from \texttt{scipy}.
+\end{enumerate}
+\answerspace
+
+\end{document}

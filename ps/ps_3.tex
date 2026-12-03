@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in,top=1.05in,bottom=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{lastpage}
+%\usepackage{newtxtext,newtxmath}
+
+\definecolor{accent}{HTML}{274C77}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{42pt}
+\setlength{\headsep}{18pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+  \begin{minipage}[t]{0.56\textwidth}
+  \textbf{CSCI 5526}\\[-1pt]
+  Computational Tools for Multiscale Problems
+  \end{minipage}}
+\fancyhead[R]{%
+  \begin{minipage}[t]{0.38\textwidth}\raggedleft
+  \today\\[-1pt]
+  \textbf{Due:} 09/03/2026 2pm
+  \end{minipage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+% Number only; no "Problem x" heading.
+\newcommand{\problem}[1]{\vspace{0.6em}\noindent{\large\bfseries #1.}\hspace{0.45em}}
+
+% Uniform blank response area after every problem.
+\newcommand{\answerspace}{\par\vspace{3.5in}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{25}{30}\selectfont\bfseries Problem Set 3}\par
+  \vspace{0.35em}
+  {\large\color{gray!75!black}Stability}
+\end{center}
+\vspace{0.75em}
+
+\problem{1}
+Consider the machine algorithm (that uses floating-point representation) for subtracting 1 from a real number. You'll investigate whether it's stable in the mixed sense and backward stable.
+
+\begin{enumerate}[label=\alph*)]
+    \item The exact problem is $f(x) = 1-x$. Write down in words the steps of the machine algorithm $\tilde{f}$ that performs this subtraction on a computer. Note that $1$ is exactly represented as a floating point number.
+
+    \item Express $\tilde{f}(x)$ in terms of the input $x$ and roundoff error(s), which you can denote by $\epsilon_1,\epsilon_2,\ldots$
+
+    \item What does $\tilde{f}(x)$ have to equal, in terms of $f$ and a floating-point number close to $x$, denoted $x(1+\delta x)$, for the algorithm to be backward stable? From this, express what $\delta x$ needs to be for the algorithm to be backward stable.
+
+    \item Neglect second order perturbations in your expression (i.e.\ terms like $\epsilon_1\epsilon_2$, where both $\epsilon_1$ and $\epsilon_2$ are small). Is $\delta x$ \textbf{always} $\mathcal{O}(\epsilon_M)$ (i.e.\ for all $x$, uniformly)? What does this mean for the backward stability of this algorithm?
+
+    \item What is the condition for stability in the mixed sense in terms of $f$, $\tilde{f}(x)$, $x$, and $\delta x$?
+
+    \item Is this algorithm stable in the mixed sense? Show your work.
+\end{enumerate}
+\answerspace
+\newpage
+\problem{2}
+Let
+
+$$
+f(x) = \frac{e^x-1}{x}.
+$$
+
+\begin{enumerate}[label=\alph*)]
+    \item Find the relative condition number of $f$, call it $\kappa_f$. What is the maximum of $\kappa_f$ over $-1 \leq x \leq 1$? (You may plot this and read off the maximum, or you may find it analytically.)
+
+    \item Use the ``obvious'' algorithm $\texttt{(np.exp(x) - 1)/x}$ to compute $f(x)$ at
+
+$$
+x = 10^{-2},10^{-3},10^{-4},\ldots,10^{-11}.
+$$
+
+    \item Create a second algorithm using the first 8 terms of the Taylor expansion of $e^x$ around $0$, i.e.,
+
+$$
+e^x \approx
+1+x+\frac{1}{2!}x^2+\frac{1}{3!}x^3+\cdots+\frac{1}{8!}x^8.
+$$
+
+    Evaluate it at the same values of $x$ as in part b).
+
+    \item Make an array of the relative difference between the two algorithms as a function of $x$. Plot it. Which algorithm is more accurate, and why?
+\end{enumerate}
+\answerspace
+\vspace{-2in}
+\problem{3}
+The (20th order) Wilkinson polynomial is defined as
+
+$$
+p(x) = (x-1)(x-2)\cdots(x-20).
+$$
+
+\begin{enumerate}[label=\alph*)]
+    \item Create the polynomial $p$ with the $\texttt{numpy.polynomial.Polynomial.fromroots(...)}$ command.
+
+    \item Now let's pretend we don't know its roots: generate and store the roots using $\texttt{p.roots()}$. Fill an array with the relative error values of these numerically acquired roots. If we define our algorithm as ``finding the roots of a polynomial given its coefficients,'' then what type of error does this array represent?
+
+    \item Take the numerically evaluated roots, and use them to define a new polynomial, $q(x)$. Use the command $\texttt{q.convert().coef}$ to obtain an array of its coefficients. Compare these to the coefficients of $p(x)$ and compute the relative error on the numerically generated coefficients. What type of error does the resulting array represent?
+
+    \item What can you then say about the type of stability of the ``rootfinding from coefficients'' algorithm? Can it be forward stable? Backward stable? Stable in the mixed sense?
+\end{enumerate}
+\answerspace
+
+\end{document}

@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in,top=1.05in,bottom=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{lastpage}
+\usepackage{listings} % For code blocks
+%\usepackage{newtxtext,newtxmath}
+
+\definecolor{accent}{HTML}{274C77}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{42pt}
+\setlength{\headsep}{18pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+  \begin{minipage}[t]{0.56\textwidth}
+  \textbf{CSCI 5526}\\[-1pt]
+  Computational Tools for Multiscale Problems
+  \end{minipage}}
+\fancyhead[R]{%
+  \begin{minipage}[t]{0.38\textwidth}\raggedleft
+  \today\\[-1pt]
+  \textbf{Due:} 10/29/2026 2pm
+  \end{minipage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+% Number only; no "Problem x" heading.
+\newcommand{\problem}[1]{\vspace{0.6em}\noindent{\large\bfseries #1.}\hspace{0.45em}}
+
+% Uniform blank response area after every problem.
+\newcommand{\answerspace}{\par\vspace{3.5in}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{25}{30}\selectfont\bfseries Problem Set 9}\par
+  \vspace{0.35em}
+  {\large\color{gray!75!black}Oscillatory ODEs}
+\end{center}
+\vspace{0.75em}
+
+\problem{1}
+
+\begin{enumerate}[label=\alph*)]
+\item{
+Write code to solve the initial value problem
+
+\begin{align}
+u'' + \lambda^2q(t) u &= 0, \quad t \in [t_i, t_f] = [-1, 1],\\
+u(-1) &= 0,\\
+u'(-1) &= \lambda,
+\end{align}
+
+with $q(t) = 1 - t^2\cos(3t)$, and $\lambda = 100$. You are encouraged to
+call external packages for the solution, but you may pick whatever method you
+like. Make sure your solver accepts an absolute and relative tolerance
+parameter, and is able to produce an estimate of the solution $u$ at a given
+set of $t$-values (see e.g. the \texttt{t\_eval} argument of
+\texttt{scipy.integrate.solve\_ivp()}
+}
+\item{
+Perform a convergence test: plot the absolute difference in $u(1)$ as you lower
+the tolerance parameter (set the absolute and relative tolerances to be equal),
+using the answer you obtained at the lowest tolerance setting as reference. To
+how many digits do you trust the final (lowest tolerance setting) answer? 
+}
+\item{
+By perturbing the input parameter $t_f$ and inspecting the change in $u(t_f)$,
+compute an estimate of the relative condition number of the IVP with respect to
+this parameter. Use your answer to 1 a) to compute a theoretical estimate and
+compare the two. 
+
+\emph{Hint:} For the theoretical estimate, even though you may not know the
+analytic solution of the ODE in question, you may be able to write down an
+approximate form for it.
+(Always show your work and justify your answer! Even if it's not what I was
+thinking of when writing the question, if it's reasonable, you will get full
+marks.)
+}
+\item{Use the software package \texttt{riccati} to compute the solution of the ODE in part a), but with $\lambda = 10^4$. (Please look up the documentation on how to use this package. You may set any tolerance parameter you see fit.) Verify and time the solution. Do the same (with the same tolerance settings) using a Runge--Kutta method, e.g.\ from \texttt{scipy}. Compare the runtimes and explain the difference. 
+
+\emph{Hint:} \texttt{riccati} uses the asymptotic algorithm we discussed in the lectures.
+}
+
+
+
+\end{enumerate}
+\answerspace
+
+\end{document}

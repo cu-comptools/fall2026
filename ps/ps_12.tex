@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in,top=1.05in,bottom=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{bibentry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{lastpage}
+\usepackage{listings} % For code blocks
+%\usepackage{newtxtext,newtxmath}
+
+\definecolor{accent}{HTML}{274C77}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{42pt}
+\setlength{\headsep}{18pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+  \begin{minipage}[t]{0.56\textwidth}
+  \textbf{CSCI 5526}\\[-1pt]
+  Computational Tools for Multiscale Problems
+  \end{minipage}}
+\fancyhead[R]{%
+  \begin{minipage}[t]{0.38\textwidth}\raggedleft
+  \today\\[-1pt]
+  \textbf{Due:} 12/08/2026 2pm
+  \end{minipage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+% Number only; no "Problem x" heading.
+\newcommand{\problem}[1]{\vspace{0.6em}\noindent{\large\bfseries #1.}\hspace{0.45em}}
+
+% Uniform blank response area after every problem.
+\newcommand{\answerspace}{\par\vspace{3.5in}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{25}{30}\selectfont\bfseries Problem Set 12}\par
+  \vspace{0.35em}
+  {\large\color{gray!75!black}BIEs II: Interior and exterior boundary value problems}
+\end{center}
+\vspace{0.75em}
+
+\problem{1}
+In this question, you'll put together code from the last problem set solve a BVP, the \textit{interior Dirichlet one for Laplace’s equation}:
+
+\begin{align}
+\Delta u &= 0 \quad \text{in } \Omega, \\
+u &= 0 \quad \text{on } \partial \Omega.
+\end{align}
+
+\begin{enumerate}[label=\alph*)]
+\item Write down what representation you is best for the solution of this
+problem and why. Derive the corresponding boundary integral equation.
+\item Expand your code from Quiz 4, Question 3 to allow the input of the
+2nd-derivative function $R''$, and to produce the curvature function
+$\kappa(s)$ at the parameter $s$. 
+Write two unit tests for the function that evaluates the curvature: one actual
+unit test (with `assert`), and one ``visual" unit test: plot to see that your
+curvature function does what it's supposed to for the curve $R(s) = 1 +
+0.3\cos(3s)$. Comment on what you expected.
+\item Make a routine to fill the $N \times N$ Nystrom kernel matrix: 
+\begin{itemize}
+    \item diagonal elements via $\kappa(s_j)$, 
+    \item off-diagonal elements via the formula $\frac{\partial \Phi}{\partial
+    n_y}(x,y)$. Don’t forget to include the speed function, the (constant)
+    quadrature weights, and the identity.
+\end{itemize}
+There's no good ``true" unit test for this function, but do the following
+visual test: \texttt{imshow} on the
+matrix lets you see a heatmap of its entries. The Nystrom matrix's diagonal
+entries should smoothly match the off-diagonal; the kernel function should be smooth. 
+\item Take the BVP with known solution $u(x_1,x_2) = \cos(x_1)e^{x_2},$ which
+you can check is harmonic. Then its Dirichlet boundary data is $f =
+u|_{\partial\Omega}$, which you should use to fill a column vector of values of
+the right-hand-side, $f(s_j)$. Fix the number of nodes to $N = 30$. Solve the
+Nystrom linear system corresponding to the integral equation $(I - 2D)\tau =
+-2f$ to get the $\tau$ vector at the nodes. Tweak your code from the previous
+problem set to compute the solution potential $u^{(N)}(\mathbf{x})$ generated
+by this $\tau$, at the location $x = (0.2, 0.1)$. 
+\textit{BONUS}: start investigating convergence vs M, and location x, if you're curious.
+\end{enumerate}
+
+\problem{2}
+Here your alter your code from the above question to solve the interior
+Dirichet BVP for the Helmholtz equation in the same $\Omega$.
+Warning: you are now using complex numbers, so to transpose an array you should
+use \texttt{transpose} in Python.
+Also, graph-plotting and \texttt{imshow} only handle real-valued arrays!
+\begin{enumerate}[label=\alph*)]
+\item The Helmholtz double-layer potential kernel has $\frac{\partial
+\Phi}{\partial n_y}(x, y)$, where $\Phi(x, y) = \frac{i}{4}H_0^{(1)}(k|x -
+y|)$; note $H_0^{(1)}(z)' = -H_1^{(1)}(z)$. Give your kernel function an extra
+$k$ input argument and make it switch between Laplace and Helmholtz (which has
+the same diagonal values) using \texttt{if k==0}$\ldots$ \texttt{else}$\ldots$ .
+\item Fixing wavenumber $k = 6$, test with boundary data for the solution field
+$u(x) = 5i H_0^{(1)}(k|x - x_0|)$, with "source point" $x_0 = (0, 2)$ which is
+outside $\Omega$. Produce a color image of the $\log_{10}$ error over the grid
+$[-1.3,1.3]^2$ with spacing $0.02$, for $N = 50$. Since special functions are
+slow, computation will take a few seconds.
+\item What now is the convergence order, or rate, at the fixed location $x =
+(0.2, 0.1)$? Is it as good as for Laplace? What does this suggest about the
+smoothness of the Helmholtz DLP kernel?
+\end{enumerate}
+
+\problem{3}
+Make your code switchable to the exterior Helmholtz BVP, which is as simple as
+changing the signs in the BIE to $(I + 2D)\tau = 2f$. You will now bounce waves
+off the domain $\Omega$!
+\begin{enumerate}[label=\alph*)]
+\item Use this to solve for the scattered field us due to the incident plane
+wave $u_i(x) = e^{ik \hat{n}\cdot x}$ with wavenumber $k = 10$ and direction
+$\hat{n} = (\cos 0.2, \sin 0.2)$ reflecting from the domain $\Omega$ from
+before with a Dirichlet boundary condition. Produce a 2D color image showing $u
+= u_i + u_s$ over the region $[-4,4]^2$. In particular, check that
+$u|_{\partial \Omega}$ heads towards zero (i.e. that the boundary condition
+appears to be satisfied).
+\item Since the solution is not known analytically, observe the convergence
+with $N$ until you are confident in the first 4 significant digits of the total
+field u at the point $(-2, 0)$ and quote them.
+\end{enumerate}
+
+\problem{4}
+Here you explore the dependence on wavenumber $k$ of the above Helmholtz kernel
+matrices. This will be quick since you already have a function for these.
+\begin{enumerate}[label=\alph*)]
+\item Plot a graph vs $k \in [0.1, 4]$ of the lowest singular value (with
+`numpy.linalg.svdvals` in Python or `svd` in MATLAB) of the Nystrom matrix for
+$(I - 2D)$ you used for the interior BVP. Its condition number should
+approximately be the inverse of this smallest singular value. Locate as
+accurately as you can the lowest $k$ where its condition number blows up.
+You may use a built-in minimization function or search ``by hand".
+\item By choosing generic (i.e. almost any) boundary data $f$, answer whether
+the actual physical solution to the interior BVP blows up near this $k$, or if
+it is merely a BIE effect?
+\item Plot a similar graph for the matrix $(I + 2D)$ which you used in the
+exterior BVP. Locate as accurately as you can the lowest nonzero $k$ where its
+condition number blows up.
+\item Answer as before whether the physical solution to the exterior BVP blows
+up near this $k$, or if it is merely a BIE effect?
+\end{enumerate}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
