@@ -1,0 +1,1126 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>15. BIEs IV: Solving BVPs &#8212; Computational Tools for Multiscale Problems</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'BIEs_4_solving_BVPs';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="14. BIEs III: Green’s representation formula and jump relations" href="BIEs_3_grf_jr.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.jpeg" class="logo__image only-light" alt="Computational Tools for Multiscale Problems - Home"/>
+    <script>document.write(`<img src="_static/logo.jpeg" class="logo__image only-dark" alt="Computational Tools for Multiscale Problems - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="course_introduction.html">0. Course introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="floatingpoint.html">1. Floating point representation and roundoff error</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditionnumber.html">2. Conditioning of a problem and the condition number</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stability.html">3. Stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="poly_interp.html">4. Interpolation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadrature.html">5. Smooth quadrature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="complex_analysis_notes.html">6. Complex analysis fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ODES2_spectral.html">7. ODEs I: Spectral collocation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ODEs_1_RK.html">8. ODEs II: Runge–Kutta methods, adaptive timestepping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ODEs_3_asymptotic.html">9. ODEs III: Linear oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stiffness_implicit.html">10. Stiffness and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ODEs_4_nonlinear_oscillations.html">11. ODEs IV: Nonlinear oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="BIEs_1_introduction_nystrom.html">12. BIEs I: Introduction and Nystrom discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="BIEs_2_compactness_laplace.html">13. BIEs II: Compactness and the Laplace equation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="BIEs_3_grf_jr.html">14. BIEs III: Green’s representation formula and jump relations</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">15. BIEs IV: Solving BVPs</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/cu-comptools/fall2026/main?urlpath=tree/BIEs_4_solving_BVPs.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/cu-comptools/fall2026" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/cu-comptools/fall2026/issues/new?title=Issue%20on%20page%20%2FBIEs_4_solving_BVPs.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/BIEs_4_solving_BVPs.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>15. BIEs IV: Solving BVPs</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-interior-dirichlet-problem-a-workflow">15.1 The interior Dirichlet problem: a workflow</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-the-slp">15.1.1 Try the SLP</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-the-dlp">15.1.2 Try the DLP</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nystrom-discretization">15.1.3 Nystrom discretization</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-interior-neumann-problem">15.2 The interior Neumann problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility-and-uniqueness-up-to-a-constant">15.2.1 Compatibility and uniqueness up to a constant</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-second-kind-bie-using-the-single-layer-potential">15.2.2 A second-kind BIE using the single-layer potential</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-one-dimensional-nullspace">15.2.3 The one-dimensional nullspace</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indirect-and-direct-boundary-integral-equations">15.3 Indirect and direct boundary integral equations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-direct-equation-for-neumann-data">15.3.1 A direct equation for Neumann data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exterior-laplace-problems">15.4 Exterior Laplace problems</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#turning-the-exterior-into-an-interior-problem">15.4.1 Turning the exterior into an interior problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-indirect-equation-that-is-not-invertible">15.4.2 An indirect equation that is not invertible</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-fredholm-alternative-and-a-modification">15.4.3 The Fredholm alternative and a modification</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-helmholtz-equation">15.5 The Helmholtz equation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interior-resonances">15.5.1 Interior resonances</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-outgoing-fundamental-solution-in-two-dimensions">15.5.2 The outgoing fundamental solution in two dimensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#near-field-and-far-field-behavior">15.5.3 Near-field and far-field behavior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-do-hankel-functions-appear">15.5.4 Why do Hankel functions appear?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-illustration-an-outgoing-cylindrical-wave">15.5.5 Numerical illustration: an outgoing cylindrical wave</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exterior-helmholtz-problems-and-scattering">15.6 Exterior Helmholtz problems and scattering</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sommerfeld-radiation-condition">15.6.1 The Sommerfeld radiation condition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scattering-an-incident-plane-wave">15.6.2 Scattering an incident plane wave</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="bies-iv-solving-bvps">
+<h1>15. BIEs IV: Solving BVPs<a class="headerlink" href="#bies-iv-solving-bvps" title="Link to this heading">#</a></h1>
+<p>The SLP and DLP representations introduced in the last chapter are both <em>harmonic</em>, and may therefore be used to solve a boundary value problem (BVP) efficiently: instead of discretizing the Laplace equation throughout a two-dimensional domain, we solve an integral equation on its one-dimensional boundary.</p>
+<p>We will first do this for the interior Dirichlet problem, where the values of <span class="math notranslate nohighlight">\(u\)</span> are prescribed on the boundary. We will then consider Neumann data, problems in exterior domains. Finally, we will extend some of the same ideas to the Helmholtz equation and wave scattering.</p>
+<p>Throughout the first part of the chapter, <span class="math notranslate nohighlight">\(\Omega\subset\mathbb R^2\)</span> is a bounded domain with a smooth boundary <span class="math notranslate nohighlight">\(\partial\Omega\)</span>, and <span class="math notranslate nohighlight">\(\hat n\)</span> is the outward unit normal. As in Chapter 14, the superscripts <span class="math notranslate nohighlight">\(-\)</span> and <span class="math notranslate nohighlight">\(+\)</span> denote limits from the interior and exterior, respectively.</p>
+<section id="the-interior-dirichlet-problem-a-workflow">
+<h2>15.1 The interior Dirichlet problem: a workflow<a class="headerlink" href="#the-interior-dirichlet-problem-a-workflow" title="Link to this heading">#</a></h2>
+<p>Our first problem is to find a harmonic function whose value on the boundary is known:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}
+\Delta u=0, &amp; x\in\Omega,\\
+u=f, &amp; x\in\partial\Omega.
+\end{cases}
+\end{split}\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(\Omega\)</span> is the <strong>interior</strong> of a bounded domain.</p>
+<p>How do we use the layer potentials to derive a BIE for this problem? Since both the SLP and DLP satisfy the PDE, a general representation of the solution in <span class="math notranslate nohighlight">\(\Omega\)</span> could be written as
+<div class="math notranslate nohighlight">
+\[ u(x) = a(\mathcal{S}\sigma)(x) + b(\mathcal{D}\tau)(x), \]</div>
+
+with <span class="math notranslate nohighlight">\(a, b \in \mathbb{C}\)</span>. In shorthand form, we can write <span class="math notranslate nohighlight">\(u = a\mathcal{S}\sigma+ b\mathcal{D}\tau\)</span>.</p>
+<p>Let’s start by trying each layer potential representation for the solution.</p>
+<section id="try-the-slp">
+<h3>15.1.1 Try the SLP<a class="headerlink" href="#try-the-slp" title="Link to this heading">#</a></h3>
+<p>Let us try <span class="math notranslate nohighlight">\(a = 1\)</span> and <span class="math notranslate nohighlight">\(b = 0\)</span> in the above. The PDE is automatically satisfied by the representation, but we need to find a way to enforce that</p>
+<div class="math notranslate nohighlight">
+\[ u|_{\partial \Omega} = f. \]</div>
+<p>We can do this with the help of the jump relations (JRs) of the previous chapter. Since we have a SLP representation and an interior problem, we need to take the limit of <span class="math notranslate nohighlight">\(u\)</span> as <span class="math notranslate nohighlight">\(x\)</span> approaches <span class="math notranslate nohighlight">\(\partial \Omega\)</span> from the interior, i.e. the relevant limit is <span class="math notranslate nohighlight">\((\mathcal{S}\sigma)^{-}\)</span>. The appropriate JR is JR1, which states</p>
+<div class="math notranslate nohighlight">
+\[ u|_{\partial \Omega} = f = S\sigma, \qquad x \in \partial \Omega.\]</div>
+<p>Note that in the above, we switched from a curly <span class="math notranslate nohighlight">\(\mathcal{S}\)</span> to a normal <span class="math notranslate nohighlight">\(S\)</span>, with the difference being that <span class="math notranslate nohighlight">\(\mathcal{S}\sigma\)</span> is a representation understood to be valid in <span class="math notranslate nohighlight">\(x \in \Omega\)</span> (throughout the domain), whereas <span class="math notranslate nohighlight">\(S\sigma\)</span> is a <em>boundary integral operator</em> with <span class="math notranslate nohighlight">\(x \in \partial \Omega\)</span> (restricted to the boundary).</p>
+<p>This yields the <strong>1st kind Fredholm</strong> IE</p>
+<div class="math notranslate nohighlight">
+\[ S\sigma = f, \qquad x \in \partial \Omega.\]</div>
+<p>which may be discretized and solved for <span class="math notranslate nohighlight">\(\sigma\)</span>. However, we have stated previously that <span class="math notranslate nohighlight">\(S\)</span> is a <em>compact operator</em>, with its singular values rapidly decaying and accumulating at <span class="math notranslate nohighlight">\(0\)</span>. This makes the matrix appearing on the LHS of the BIE (once discretized) ill-conditioned in a catastrophic way. A simple linear solve would not return any useful digits.</p>
+<p>It is clear that we need to adjust our representation in hopes for the BIE resulting from enforcing the boundary conditions being a <strong>2nd kind Fredholm</strong> one. The trick is to pick a representation where the relevant JR contains a discontinuity.</p>
+</section>
+<section id="try-the-dlp">
+<h3>15.1.2 Try the DLP<a class="headerlink" href="#try-the-dlp" title="Link to this heading">#</a></h3>
+<p>Trying instead <span class="math notranslate nohighlight">\(a = 0\)</span> and <span class="math notranslate nohighlight">\(b=1\)</span>, i.e. <span class="math notranslate nohighlight">\(u = \mathcal{D}\tau\)</span>, we see that the relevant limit is now given by JR3:</p>
+<div class="math notranslate nohighlight">
+\[
+f = u^{-} = (D\tau)^{-} = D\tau - \frac{1}{2}\tau,\qquad x\in\partial\Omega.
+\]</div>
+<p>This may be rearranged into the familiar <span class="math notranslate nohighlight">\(I - K\)</span> (“identity + compact”) form of 2nd kind Fredholm equations,</p>
+<div class="math notranslate nohighlight">
+\[
+(I-2D)\tau=-2f,\qquad x\in\partial\Omega.
+\]</div>
+<p>The next step is to discretize and solve this equation via Nystrom’s method for the unknown density <span class="math notranslate nohighlight">\(\tau\)</span> on <span class="math notranslate nohighlight">\(\partial\Omega\)</span>, then evaluate <span class="math notranslate nohighlight">\(u=\mathcal{D}\tau\)</span> at the desired points in <span class="math notranslate nohighlight">\(\Omega\)</span>.</p>
+</section>
+<section id="nystrom-discretization">
+<h3>15.1.3 Nystrom discretization<a class="headerlink" href="#nystrom-discretization" title="Link to this heading">#</a></h3>
+<p>To begin, we parameterize the boundary, <span class="math notranslate nohighlight">\(\partial \Omega\)</span>, with a scalar parameter <span class="math notranslate nohighlight">\(s\)</span>, e.g. <span class="math notranslate nohighlight">\(s \in [0, 2\pi)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[ x = z(s), \qquad x \in \partial \Omega. \]</div>
+<p>With this parameterization, the integral in the DLP becomes</p>
+<div class="math notranslate nohighlight">
+\[ \mathcal{D}\tau = \int_{\partial \Omega} \frac{\partial \Phi}{\partial n_y}(x, y) \,\tau(y) \mathrm{d}s_y = \int_{0}^{2\pi} \frac{\partial \Phi}{\partial n_y}(x, z(s)) \,\tau(z(s)) \,|z'(s)|\mathrm{d}s, \qquad x \in \Omega \]</div>
+<p>and the integral equation itself is written</p>
+<div class="math notranslate nohighlight">
+\[
+\tau(z(t)) - \int_{0}^{2\pi} 2\frac{\partial \Phi}{\partial n_y}(z(t), z(s)) \,\tau(z(s)) \,|z'(s)|\mathrm{d}s = -2f(z(t)),  \qquad t \in [0, 2\pi).
+\]</div>
+<p>Substituting in the normal derivative of the 2D Laplace fundamental solution,</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\Phi}{\partial n_y}(x,y)
+=\frac{1}{2\pi}\frac{\hat n_y\cdot(x-y)}{|x-y|^2}.
+\]</div>
+<p>(note at what point the unit normal is evaluated!), we get</p>
+<div class="math notranslate nohighlight">
+\[
+\tau(z(t)) - 2\int_0^{2\pi} \underbrace{\frac1{2\pi}\frac{\hat n(s)\cdot(z(t)-z(s))}{|z(t)-z(s)|^2}}_{k(t, s)}\, \tau(z(s)) \, |z'(s)| \mathrm{d}s = - 2f(z(t)).
+\]</div>
+<p>Let us summarize the integration kernel above as <span class="math notranslate nohighlight">\(k(t, s)\)</span>. At first glance, it might appear singular when the target and source points coincide, but it is not. Using our convention for <span class="math notranslate nohighlight">\(\Phi\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\Phi}{\partial n_y}(x,y)
+=\frac{1}{2\pi}\frac{\hat n_y\cdot(x-y)}{|x-y|^2}.
+\]</div>
+<p>If <span class="math notranslate nohighlight">\(x,y\in\partial\Omega\)</span> approach one another, the numerator also approaches zero: a short displacement along a smooth curve is tangent to first order, while <span class="math notranslate nohighlight">\(\hat n_y\)</span> is perpendicular to that tangent. This cancellation is what makes the boundary kernel continuous when the curve is sufficiently smooth.</p>
+<div class="admonition-theorem admonition">
+<p class="admonition-title">Theorem</p>
+<p>Suppose <span class="math notranslate nohighlight">\(\partial\Omega\subset\mathbb R^2\)</span> is a regular, closed <span class="math notranslate nohighlight">\(C^2\)</span> curve. Then the kernel of the Laplace double-layer boundary operator has a continuous extension to the diagonal <span class="math notranslate nohighlight">\(x=y\)</span>. Consequently, <span class="math notranslate nohighlight">\(D:C(\partial\Omega)\to C(\partial\Omega)\)</span> is a compact operator.</p>
+</div>
+<p><strong>Proof.</strong> Let <span class="math notranslate nohighlight">\(z:[0,2\pi]\to\mathbb R^2\)</span> be a smooth, <span class="math notranslate nohighlight">\(2\pi\)</span>-periodic parameterization of <span class="math notranslate nohighlight">\(\partial\Omega\)</span>, traversed counterclockwise. Assume <span class="math notranslate nohighlight">\(|z'(s)|&gt;0\)</span>. With <span class="math notranslate nohighlight">\(x=z(t)\)</span> and <span class="math notranslate nohighlight">\(y=z(s)\)</span>, consider first the kernel without the speed function,</p>
+<div class="math notranslate nohighlight">
+\[
+k(t,s)=\frac1{2\pi}
+\frac{\hat n(s)\cdot(z(t)-z(s))}{|z(t)-z(s)|^2},\qquad t\ne s.
+\]</div>
+<p>Both numerator and denominator vanish when <span class="math notranslate nohighlight">\(t\to s\)</span>. Applying l’Hopital’s rule twice with respect to <span class="math notranslate nohighlight">\(t\)</span> (with <span class="math notranslate nohighlight">\(s\)</span> fixed) or expanding in a Taylor series gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\hat n(s)\cdot(z(t)-z(s))
+&amp;=\frac12\hat n(s)\cdot z''(s)(t-s)^2+o((t-s)^2),\\
+|z(t)-z(s)|^2&amp;=|z'(s)|^2(t-s)^2+o((t-s)^2).
+\end{aligned}
+\end{split}\]</div>
+<p>We used <span class="math notranslate nohighlight">\(\hat n(s)\cdot z'(s)=0\)</span> (since the normal is perpendicular to the tangent) to remove the first-order term. Therefore,</p>
+<div class="math notranslate nohighlight">
+\[
+\lim_{t\to s}k(t,s)
+=\frac1{4\pi}\frac{\hat n(s)\cdot z''(s)}{|z'(s)|^2}.
+\]</div>
+<p>In terms of the signed curvature <span class="math notranslate nohighlight">\(\kappa(s)\)</span>, defined for our counterclockwise orientation by <span class="math notranslate nohighlight">\(\kappa(s)=-\hat n(s)\cdot z''(s)/|z'(s)|^2\)</span>, the limit is <span class="math notranslate nohighlight">\(-\kappa(s)/(4\pi)\)</span>. Here <span class="math notranslate nohighlight">\(\kappa\)</span> is the usual signed geometric curvature (positive for a counterclockwise convex boundary).</p>
+<p>For example, for the unit circle <span class="math notranslate nohighlight">\(z(s)=(\cos s,\sin s)\)</span>, we have <span class="math notranslate nohighlight">\(\hat n(s)=z(s)\)</span>, <span class="math notranslate nohighlight">\(|z'(s)|=1\)</span>, and <span class="math notranslate nohighlight">\(\hat n(s)\cdot z''(s)=-1\)</span>. Hence <span class="math notranslate nohighlight">\(k(s,s)=-1/(4\pi)\)</span>; in fact, for this circle <span class="math notranslate nohighlight">\(k(t,s)=-1/(4\pi)\)</span> everywhere, including the diagonal.</p>
+<p>This regularity is useful: the <em>boundary</em> double-layer integral can be treated with an ordinary high-order quadrature rule, even though the underlying fundamental solution is singular at coincident points.</p>
+<p>We now apply the Nyström method from Chapter 12. Take <span class="math notranslate nohighlight">\(N\)</span> equally spaced periodic quadrature of the periodic trapezoidal rule,</p>
+<div class="math notranslate nohighlight">
+\[
+s_j=\frac{2\pi j}{N},\qquad w_j=\frac{2\pi}{N},\qquad j=0,\ldots,N-1.
+\]</div>
+<p>Writing <span class="math notranslate nohighlight">\(\tau_j\approx\tau(z(s_j))\)</span> and <span class="math notranslate nohighlight">\(f_j=f(z(s_j))\)</span>, the boundary equation becomes</p>
+<div class="math notranslate nohighlight">
+\[
+\tau_i-2\sum_{j=0}^{N-1}w_j\,k(s_i,s_j)|z'(s_j)|\tau_j=-2f_i,
+\qquad i=0,\ldots,N-1.
+\]</div>
+<p>Define the <span class="math notranslate nohighlight">\(N\times N\)</span> matrix <span class="math notranslate nohighlight">\(A\)</span> and the data vector <span class="math notranslate nohighlight">\(\mathbf f\)</span> by</p>
+<div class="math notranslate nohighlight">
+\[
+A_{ij}=2w_jk(s_i,s_j)|z'(s_j)|,\qquad f_i=f(z(s_i)).
+\]</div>
+<p>Then the Nyström linear system is simply</p>
+<div class="math notranslate nohighlight">
+\[
+(I-A)\boldsymbol\tau=-2\mathbf f.
+\]</div>
+<p>As usual, the diagonal entries are assigned using the curvature limit (usually in the form of an if statement in your code). Once the nodal density has been computed, the harmonic solution at an <strong>interior</strong> point <span class="math notranslate nohighlight">\(x\)</span> is approximated by</p>
+<div class="math notranslate nohighlight">
+\[
+u_N(x)=\sum_{j=0}^{N-1}w_j\,
+\frac{\hat n(s_j)\cdot(x-z(s_j))}{2\pi|x-z(s_j)|^2}
+\,|z'(s_j)|\,\tau_j.
+\]</div>
+<p>The same quadrature nodes are used to solve the integral equation and to evaluate the resulting potential. Close to the boundary, however, evaluating the potential accurately may require specialized quadrature; this is a separate issue from solving for <span class="math notranslate nohighlight">\(\tau\)</span> at the boundary nodes, and is due to the integration kernel being arbitrarily close to singular near the boundary.</p>
+</section>
+</section>
+<section id="the-interior-neumann-problem">
+<h2>15.2 The interior Neumann problem<a class="headerlink" href="#the-interior-neumann-problem" title="Link to this heading">#</a></h2>
+<p>Suppose instead that we prescribe the <strong>normal derivative</strong> of the harmonic function:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}
+\Delta u=0,&amp;x\in\Omega,\\
+\displaystyle\frac{\partial u}{\partial n}=f,&amp;x\in\partial\Omega.
+\end{cases}
+\end{split}\]</div>
+<p>In a heat-conduction interpretation, the Dirichlet problem prescribes the temperature on the boundary, whereas the Neumann problem prescribes its heat flux (up to a physical sign and conductivity constant).</p>
+<p>The Neumann problem is different from the Dirichlet problem in two important respects: the data must satisfy a compatibility condition, and the solution is not unique without an additional normalization.</p>
+<section id="compatibility-and-uniqueness-up-to-a-constant">
+<h3>15.2.1 Compatibility and uniqueness up to a constant<a class="headerlink" href="#compatibility-and-uniqueness-up-to-a-constant" title="Link to this heading">#</a></h3>
+<p>Integrating <span class="math notranslate nohighlight">\(\Delta u=0\)</span> over <span class="math notranslate nohighlight">\(\Omega\)</span> and using the divergence theorem gives</p>
+<div class="math notranslate nohighlight">
+\[
+0=\int_\Omega\Delta u\,dx
+=\int_{\partial\Omega}\frac{\partial u}{\partial n}\,ds
+=\int_{\partial\Omega}f\,ds.
+\]</div>
+<p>Thus a solution cannot exist unless the total prescribed flux vanishes.</p>
+<div class="admonition-theorem admonition">
+<p class="admonition-title">Theorem</p>
+<p>For a smooth, bounded, connected domain <span class="math notranslate nohighlight">\(\Omega\)</span>, the Laplace Neumann problem is solvable (under the usual regularity assumptions) if and only if</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{\partial\Omega}f\,ds=0.
+\]</div>
+<p>When a solution exists, it is <strong>unique up to an additive constant</strong>.</p>
+</div>
+<p>To see the nonuniqueness, notice that if <span class="math notranslate nohighlight">\(u\)</span> solves the problem, so does <span class="math notranslate nohighlight">\(u+C\)</span>. For the converse, let <span class="math notranslate nohighlight">\(u_1,u_2\)</span> be two solutions, and put <span class="math notranslate nohighlight">\(w=u_1-u_2\)</span>. Then <span class="math notranslate nohighlight">\(\Delta w=0\)</span> in <span class="math notranslate nohighlight">\(\Omega\)</span> and <span class="math notranslate nohighlight">\(w_n=0\)</span> on <span class="math notranslate nohighlight">\(\partial\Omega\)</span>. Green’s first identity gives</p>
+<div class="math notranslate nohighlight">
+\[
+\int_\Omega|\nabla w|^2\,dx
+=\int_{\partial\Omega}w\,w_n\,ds-\int_\Omega w\Delta w\,dx=0.
+\]</div>
+<p>Therefore <span class="math notranslate nohighlight">\(\nabla w=0\)</span>, so <span class="math notranslate nohighlight">\(w\)</span> is constant on the connected domain. We can select a unique solution by, for example, specifying its average value or its value at one point.</p>
+</section>
+<section id="a-second-kind-bie-using-the-single-layer-potential">
+<h3>15.2.2 A second-kind BIE using the single-layer potential<a class="headerlink" href="#a-second-kind-bie-using-the-single-layer-potential" title="Link to this heading">#</a></h3>
+<p>For the Neumann problem it is tempting to use a double-layer representation again. That would require the normal derivative <span class="math notranslate nohighlight">\(\partial_{n_x}(D\tau)\)</span>, whose kernel is <strong>hypersingular</strong> on the boundary. This is not an ordinary integral that can simply be evaluated with the trapezoid rule.</p>
+<p>Instead, try a single-layer representation,</p>
+<div class="math notranslate nohighlight">
+\[
+u=S\sigma.
+\]</div>
+<p>The second jump relation in Chapter 14 gives</p>
+<div class="math notranslate nohighlight">
+\[
+\left(\frac{\partial S\sigma}{\partial n}\right)^\pm
+=D^T\sigma\mp\frac12\sigma,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(D^T\)</span> is the adjoint (transpose, with respect to arc length) of the double-layer boundary operator. Its kernel is the derivative of <span class="math notranslate nohighlight">\(\Phi\)</span> with respect to the <strong>target normal</strong> <span class="math notranslate nohighlight">\(n_x\)</span>, rather than the source normal <span class="math notranslate nohighlight">\(n_y\)</span>.</p>
+<p>Taking the interior trace and imposing <span class="math notranslate nohighlight">\(u_n=f\)</span>, we find</p>
+<div class="math notranslate nohighlight">
+\[
+\left(D^T+\frac12I\right)\sigma=f,
+\]</div>
+<p>or</p>
+<div class="math notranslate nohighlight">
+\[
+(I+2D^T)\sigma=2f.
+\]</div>
+<p>This is again a second-kind Fredholm integral equation. For smooth boundaries, <span class="math notranslate nohighlight">\(D^T\)</span> is compact, just like <span class="math notranslate nohighlight">\(D\)</span>.</p>
+</section>
+<section id="the-one-dimensional-nullspace">
+<h3>15.2.3 The one-dimensional nullspace<a class="headerlink" href="#the-one-dimensional-nullspace" title="Link to this heading">#</a></h3>
+<p>The integral equation inherits the nonuniqueness of the Neumann problem. For a connected, smooth boundary,</p>
+<div class="math notranslate nohighlight">
+\[
+\dim\ker(I+2D^T)=1.
+\]</div>
+<p>Consequently, we cannot expect to invert <span class="math notranslate nohighlight">\(I+2D^T\)</span> on arbitrary data. The compatibility condition <span class="math notranslate nohighlight">\(\int_{\partial\Omega}f\,ds=0\)</span> is exactly the one imposed by the Fredholm alternative. Numerically, one can add a normalization or solve a suitably constrained system.</p>
+<p>Even after fixing the ambiguity in the density, the reconstructed potential <span class="math notranslate nohighlight">\(u=S\sigma\)</span> needs the desired additive constant. In practice, an additional scalar constraint often handles this explicitly.</p>
+<div class="admonition-question admonition">
+<p class="admonition-title">Question</p>
+<p>What changes if we insist on using <span class="math notranslate nohighlight">\(u=D\tau\)</span> instead? In that case the boundary condition involves the normal derivative of the <em>double</em>-layer potential: a hypersingular operator rather than the weakly singular or continuous kernels encountered above.</p>
+</div>
+</section>
+</section>
+<section id="indirect-and-direct-boundary-integral-equations">
+<h2>15.3 Indirect and direct boundary integral equations<a class="headerlink" href="#indirect-and-direct-boundary-integral-equations" title="Link to this heading">#</a></h2>
+<p>The two constructions above are examples of <strong>indirect</strong> BIEs: we chose a layer-potential representation <span class="math notranslate nohighlight">\(u=\mathcal{D}\tau\)</span> or <span class="math notranslate nohighlight">\(u=\mathcal{S}\sigma\)</span> with an <em>artificial unknown density</em> and solved for that density. It does not, in general, equal the physical boundary data.</p>
+<p>There is another approach, obtained directly from Green’s representation formula.</p>
+<section id="a-direct-equation-for-neumann-data">
+<h3>15.3.1 A direct equation for Neumann data<a class="headerlink" href="#a-direct-equation-for-neumann-data" title="Link to this heading">#</a></h3>
+<p>Recall that for <span class="math notranslate nohighlight">\(x\in\Omega\)</span>, Green’s representation formula is</p>
+<div class="math notranslate nohighlight">
+\[
+u(x)=(\mathcal{S} u_n)(x)-(\mathcal{D} u)(x),
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(u_n\)</span> denote the traces on <span class="math notranslate nohighlight">\(\partial\Omega\)</span>. If we approach the boundary from inside, the first layer is continuous and the double layer has the interior limit <span class="math notranslate nohighlight">\(D u-\tfrac12u\)</span>. Thus</p>
+<div class="math notranslate nohighlight">
+\[
+u=S u_n-\left(D-\frac12I\right)u,
+\]</div>
+<p>and rearranging gives</p>
+<div class="math notranslate nohighlight">
+\[
+\left(\frac12I+D\right)u=S u_n,
+\]</div>
+<p>or</p>
+<div class="math notranslate nohighlight">
+\[
+(I+2D)u=2S u_n.
+\]</div>
+<p>For an <strong>interior Neumann problem</strong>, <span class="math notranslate nohighlight">\(u_n=f\)</span> is known, and the unknown in this equation is <strong><span class="math notranslate nohighlight">\(u\)</span> itself on the boundary</strong>. Once its boundary values are computed, Green’s representation formula reconstructs the harmonic function at interior points.</p>
+<p>This is a direct BIE, unlike the single-layer formulation in the previous section. It too has constants in its nullspace: <span class="math notranslate nohighlight">\(D1=-\tfrac12\)</span> on <span class="math notranslate nohighlight">\(\partial\Omega\)</span> implies <span class="math notranslate nohighlight">\((I+2D)1=0\)</span>.</p>
+</section>
+</section>
+<section id="exterior-laplace-problems">
+<h2>15.4 Exterior Laplace problems<a class="headerlink" href="#exterior-laplace-problems" title="Link to this heading">#</a></h2>
+<p>We have so far solved equations inside <span class="math notranslate nohighlight">\(\Omega\)</span>. Suppose that we want a harmonic function in the unbounded <em>exterior</em> domain <span class="math notranslate nohighlight">\(\Omega^c=\mathbb R^2\setminus\overline\Omega\)</span>. A typical exterior Dirichlet problem is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}
+\Delta u=0,&amp;x\in\Omega^c,\\
+u=f,&amp;x\in\partial\Omega,\\
+u(x)=O(1),&amp;|x|\to\infty.
+\end{cases}
+\end{split}\]</div>
+<p>The last line is important: in two dimensions it selects a solution that remains bounded far from the obstacle. Without a condition at infinity, exterior boundary values alone do not determine a unique harmonic function.</p>
+<section id="turning-the-exterior-into-an-interior-problem">
+<h3>15.4.1 Turning the exterior into an interior problem<a class="headerlink" href="#turning-the-exterior-into-an-interior-problem" title="Link to this heading">#</a></h3>
+<p>In two dimensions, the inversion</p>
+<div class="math notranslate nohighlight">
+\[
+x\longmapsto\frac{x}{|x|^2}
+\]</div>
+<p>maps the exterior of a bounded domain containing the origin to a bounded region, sending infinity to the origin. If <span class="math notranslate nohighlight">\(u\)</span> is harmonic in the exterior, then the transformed function</p>
+<div class="math notranslate nohighlight">
+\[
+\widetilde u(x)=u\left(\frac{x}{|x|^2}\right)
+\]</div>
+<p>is also harmonic away from <span class="math notranslate nohighlight">\(x=0\)</span>. Boundedness of <span class="math notranslate nohighlight">\(u\)</span> as <span class="math notranslate nohighlight">\(|x|\to\infty\)</span> means that <span class="math notranslate nohighlight">\(\widetilde u\)</span> is bounded near the origin, so its isolated singularity is removable. This lets us use the familiar uniqueness principle for harmonic functions on a bounded domain.</p>
+<div class="admonition-theorem admonition">
+<p class="admonition-title">Theorem</p>
+<p>In two dimensions, the exterior Laplace Dirichlet problem with a smooth, bounded obstacle and the condition <span class="math notranslate nohighlight">\(u(x)=O(1)\)</span> as <span class="math notranslate nohighlight">\(|x|\to\infty\)</span> has a unique bounded harmonic solution for each sufficiently regular boundary value <span class="math notranslate nohighlight">\(f\)</span>.</p>
+</div>
+<p>The inversion argument is special to two dimensions in this simple form; the condition at infinity must be treated carefully in higher dimensions.</p>
+</section>
+<section id="an-indirect-equation-that-is-not-invertible">
+<h3>15.4.2 An indirect equation that is not invertible<a class="headerlink" href="#an-indirect-equation-that-is-not-invertible" title="Link to this heading">#</a></h3>
+<p>Try once more <span class="math notranslate nohighlight">\(u=D\tau\)</span>. A double-layer potential is harmonic outside and satisfies the boundedness condition at infinity. But this time we must use the <strong>exterior</strong> jump relation,</p>
+<div class="math notranslate nohighlight">
+\[
+(D\tau)^+=D\tau+\frac12\tau.
+\]</div>
+<p>Therefore the exterior Dirichlet data lead to</p>
+<div class="math notranslate nohighlight">
+\[
+(I+2D)\tau=2f.
+\]</div>
+<p>There is a problem: for the constant density <span class="math notranslate nohighlight">\(\tau\equiv1\)</span>, Gauss’ law in Chapter 14 gives <span class="math notranslate nohighlight">\(D1=0\)</span> in the exterior and <span class="math notranslate nohighlight">\((D1)^+=0\)</span> on the boundary. Thus</p>
+<div class="math notranslate nohighlight">
+\[
+(I+2D)1=0.
+\]</div>
+<p>The integral operator has a nontrivial nullspace. This does <strong>not</strong> contradict uniqueness of the exterior boundary value problem: several densities can represent the same exterior function, or the representation may fail to produce certain solutions.</p>
+</section>
+<section id="the-fredholm-alternative-and-a-modification">
+<h3>15.4.3 The Fredholm alternative and a modification<a class="headerlink" href="#the-fredholm-alternative-and-a-modification" title="Link to this heading">#</a></h3>
+<p>The Fredholm alternative says that if <span class="math notranslate nohighlight">\(I+2D\)</span> has a nontrivial nullspace, the equation</p>
+<div class="math notranslate nohighlight">
+\[
+(I+2D)\tau=2f
+\]</div>
+<p>is solvable only when the right-hand side is orthogonal to the nullspace of the adjoint operator <span class="math notranslate nohighlight">\(I+2D^T\)</span>. Therefore, for some boundary data <span class="math notranslate nohighlight">\(f\)</span>, the <strong>BVP has a unique solution but this particular BIE has no solution</strong>.</p>
+<p>The obstruction is associated with the complementary interior Neumann problem, whose solutions are unique only up to a constant. In other words, the nullspace of a boundary operator can reflect properties of a related BVP rather than of the problem we actually wish to solve.</p>
+<p>One remedy is to modify the representation by a rank-one term. For example, in two dimensions we can try</p>
+<div class="math notranslate nohighlight">
+\[
+u(x)=(D\tau)(x)+\int_{\partial\Omega}\tau(y)\,ds_y,
+\qquad x\in\Omega^c,
+\]</div>
+<p>which amounts to adding a constant to the double-layer kernel. The added term is harmonic and bounded, but it changes the boundary operator on the troublesome constant mode. More generally, combined or modified layer potentials are a standard way to avoid noninvertible integral formulations.</p>
+<p>We will encounter a similar issue for the Helmholtz equation: the choice of representation and the uniqueness of the BVP are related, but they are <strong>not the same statement</strong>.</p>
+</section>
+</section>
+<section id="the-helmholtz-equation">
+<h2>15.5 The Helmholtz equation<a class="headerlink" href="#the-helmholtz-equation" title="Link to this heading">#</a></h2>
+<p>We now move from equilibrium problems to time-harmonic waves. The Helmholtz equation is</p>
+<div class="math notranslate nohighlight">
+\[
+(\Delta+k^2)u=0,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(k&gt;0\)</span> is the <strong>wavenumber</strong>, related to the wavelength by <span class="math notranslate nohighlight">\(k=2\pi/\lambda\)</span>. The Laplace equation is recovered by formally setting <span class="math notranslate nohighlight">\(k=0\)</span>.</p>
+<p>A crucial new feature is that the homogeneous interior Dirichlet problem need not have only the zero solution.</p>
+<section id="interior-resonances">
+<h3>15.5.1 Interior resonances<a class="headerlink" href="#interior-resonances" title="Link to this heading">#</a></h3>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}
+(\Delta+k^2)u=0,&amp;x\in\Omega,\\
+u=0,&amp;x\in\partial\Omega.
+\end{cases}
+\end{split}\]</div>
+<p>Rearranging gives <span class="math notranslate nohighlight">\(-\Delta u=k^2u\)</span>. With homogeneous Dirichlet boundary conditions, the inverse of <span class="math notranslate nohighlight">\(-\Delta\)</span> is compact (on an appropriate function space), so its eigenvalues correspond to a discrete sequence</p>
+<div class="math notranslate nohighlight">
+\[
+0&lt;k_1^2\le k_2^2\le k_3^2\le\cdots,\qquad k_j^2\to\infty.
+\]</div>
+<p>At these wavenumbers, the homogeneous problem has nonzero solutions. They are the Dirichlet eigenfunctions of the Laplacian, and the corresponding <span class="math notranslate nohighlight">\(k_j\)</span> are <em>interior resonant wavenumbers</em>. Away from this set, the homogeneous Dirichlet problem has only the zero solution.</p>
+<div class="admonition-theorem admonition">
+<p class="admonition-title">Theorem</p>
+<p>For a bounded smooth domain, the homogeneous interior Helmholtz Dirichlet problem has a nontrivial solution precisely when <span class="math notranslate nohighlight">\(k^2\)</span> is a Dirichlet eigenvalue of <span class="math notranslate nohighlight">\(-\Delta\)</span>.</p>
+</div>
+<p>This explains one source of nonuniqueness in boundary integral formulations for wave problems.</p>
+</section>
+<section id="the-outgoing-fundamental-solution-in-two-dimensions">
+<h3>15.5.2 The outgoing fundamental solution in two dimensions<a class="headerlink" href="#the-outgoing-fundamental-solution-in-two-dimensions" title="Link to this heading">#</a></h3>
+<p>As in the Laplace case, we can construct layer potentials from a fundamental solution. For <span class="math notranslate nohighlight">\(d=2\)</span>, we choose the <strong>outgoing</strong> Helmholtz fundamental solution</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi_k(x,y)=\frac{i}{4}H_0^{(1)}(k|x-y|),
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(H_\nu^{(1)}\)</span> is the Hankel function of the first kind, of order <span class="math notranslate nohighlight">\(\nu\)</span>. The adjective <em>outgoing</em> means that this choice of fundamental solution describes waves traveling away from the source.</p>
+<p>Using</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{d}{dz}H_0^{(1)}(z)=-H_1^{(1)}(z),
+\]</div>
+<p>we can differentiate with respect to the <strong>source</strong> point <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\Phi_k}{\partial n_y}(x,y)
+=\frac{ik}{4}\,
+\frac{\hat n_y\cdot(x-y)}{|x-y|}H_1^{(1)}(k|x-y|).
+\]</div>
+<p>The sign comes from differentiating <span class="math notranslate nohighlight">\(|x-y|\)</span> with respect to <span class="math notranslate nohighlight">\(y\)</span> (which produces a minus sign) <em>and</em> differentiating <span class="math notranslate nohighlight">\(H_0^{(1)}\)</span> (which produces another). With these kernels, we define the Helmholtz single- and double-layer potentials by exactly the same integral formulas as for Laplace’s equation.</p>
+</section>
+<section id="near-field-and-far-field-behavior">
+<h3>15.5.3 Near-field and far-field behavior<a class="headerlink" href="#near-field-and-far-field-behavior" title="Link to this heading">#</a></h3>
+<p>Near the source, <span class="math notranslate nohighlight">\(\Phi_k\)</span> has the same leading singularity as the Laplace fundamental solution:</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi_k(x,y)
+=\frac{1}{2\pi}\log\frac1{|x-y|}+O(1),\qquad x\to y.
+\]</div>
+<p>This means the <strong>same types of jump relations</strong> hold for Helmholtz layer potentials. The nonsingular terms of the kernel are different, but the singular part is unchanged.</p>
+<p>Far from the source, Hankel functions have the large-argument asymptotic behavior</p>
+<div class="math notranslate nohighlight">
+\[
+H_\nu^{(1)}(z)
+=\sqrt{\frac{2}{\pi z}}\,
+\exp\left(i\left[z-\frac{\nu\pi}{2}-\frac\pi4\right]\right)
+\left(1+O(z^{-1})\right),\qquad z\to\infty.
+\]</div>
+<p>Thus <span class="math notranslate nohighlight">\(\Phi_k\)</span> oscillates like <span class="math notranslate nohighlight">\(e^{ikr}\)</span> with an envelope of order <span class="math notranslate nohighlight">\(r^{-1/2}\)</span>, where <span class="math notranslate nohighlight">\(r=|x-y|\)</span>. The phase and decay rate will lead us to the radiation condition for exterior wave problems.</p>
+</section>
+<section id="why-do-hankel-functions-appear">
+<h3>15.5.4 Why do Hankel functions appear?<a class="headerlink" href="#why-do-hankel-functions-appear" title="Link to this heading">#</a></h3>
+<p>The form of the fundamental solution can be understood through <strong>separation of variables</strong>. In polar coordinates <span class="math notranslate nohighlight">\((r,\theta)\)</span>, the Helmholtz equation reads</p>
+<div class="math notranslate nohighlight">
+\[
+\frac1r\frac{\partial}{\partial r}\left(r\frac{\partial u}{\partial r}\right)
++\frac1{r^2}\frac{\partial^2u}{\partial\theta^2}
++k^2u=0.
+\]</div>
+<p>Look for a separated solution</p>
+<div class="math notranslate nohighlight">
+\[
+u(r,\theta)=F(kr)e^{i\nu\theta},\qquad \nu\in\mathbb Z.
+\]</div>
+<p>Writing <span class="math notranslate nohighlight">\(z=kr\)</span> and substituting into the PDE gives</p>
+<div class="math notranslate nohighlight">
+\[
+z^2F''(z)+zF'(z)+(z^2-\nu^2)F(z)=0.
+\]</div>
+<p>This is <strong>Bessel’s equation of order <span class="math notranslate nohighlight">\(\nu\)</span></strong>. Its solutions include the Bessel functions <span class="math notranslate nohighlight">\(J_\nu\)</span> and <span class="math notranslate nohighlight">\(Y_\nu\)</span>, and their complex combinations</p>
+<div class="math notranslate nohighlight">
+\[
+H_\nu^{(1)}=J_\nu+iY_\nu,\qquad
+H_\nu^{(2)}=J_\nu-iY_\nu.
+\]</div>
+<p>The first-kind Hankel function has an outgoing phase <span class="math notranslate nohighlight">\(e^{ikr}\)</span>; the second-kind one has an incoming phase <span class="math notranslate nohighlight">\(e^{-ikr}\)</span>. The choice of <span class="math notranslate nohighlight">\(H_0^{(1)}\)</span> in the Green’s function therefore comes from the behavior we want as <span class="math notranslate nohighlight">\(r\to\infty\)</span>.</p>
+</section>
+<section id="numerical-illustration-an-outgoing-cylindrical-wave">
+<h3>15.5.5 Numerical illustration: an outgoing cylindrical wave<a class="headerlink" href="#numerical-illustration-an-outgoing-cylindrical-wave" title="Link to this heading">#</a></h3>
+<p>The real part of the two-dimensional Green’s function oscillates with a slowly decaying envelope. The following plot compares the oscillations against their leading <span class="math notranslate nohighlight">\(r^{-1/2}\)</span> asymptotic envelope.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">hankel1</span>
+
+<span class="n">k</span> <span class="o">=</span> <span class="mf">5.0</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">1200</span><span class="p">)</span>
+<span class="n">G</span> <span class="o">=</span> <span class="mf">0.25</span><span class="n">j</span> <span class="o">*</span> <span class="n">hankel1</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">k</span> <span class="o">*</span> <span class="n">r</span><span class="p">)</span>
+<span class="n">envelope</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="n">r</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.1</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">G</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;$\mathrm</span><span class="si">{Re}</span><span class="s1">\,\Phi_k(r)$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">envelope</span><span class="p">,</span> <span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;$\pm C/\sqrt</span><span class="si">{r}</span><span class="s1">$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="o">-</span><span class="n">envelope</span><span class="p">,</span> <span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;Distance $r$ from the source&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Amplitude&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Outgoing two-dimensional Helmholtz fundamental solution&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/1ef34bbf11aa558dbd373a60e1233dd506f0e69bcc287a525ccc9846dab502d9.png" src="_images/1ef34bbf11aa558dbd373a60e1233dd506f0e69bcc287a525ccc9846dab502d9.png" />
+</div>
+</div>
+<p><em>Figure 15.2.</em> Oscillation and algebraic decay of the outgoing Helmholtz fundamental solution. The outgoing wave has oscillatory phase <span class="math notranslate nohighlight">\(e^{ikr}\)</span>, but its amplitude decreases like <span class="math notranslate nohighlight">\(r^{-1/2}\)</span> in two dimensions.</p>
+</section>
+</section>
+<section id="exterior-helmholtz-problems-and-scattering">
+<h2>15.6 Exterior Helmholtz problems and scattering<a class="headerlink" href="#exterior-helmholtz-problems-and-scattering" title="Link to this heading">#</a></h2>
+<p>For the exterior Helmholtz Dirichlet problem, we seek a wave in <span class="math notranslate nohighlight">\(\Omega^c\)</span> satisfying</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}
+(\Delta+k^2)u^s=0,&amp;x\in\Omega^c,\\
+u^s=f,&amp;x\in\partial\Omega.
+\end{cases}
+\end{split}\]</div>
+<p>The superscript <span class="math notranslate nohighlight">\(s\)</span> anticipates the interpretation of <span class="math notranslate nohighlight">\(u^s\)</span> as a scattered wave. As in the exterior Laplace problem, we need an additional condition at infinity. Here, however, boundedness is not enough: we must select <em>outgoing</em> waves and exclude incoming waves.</p>
+<section id="the-sommerfeld-radiation-condition">
+<h3>15.6.1 The Sommerfeld radiation condition<a class="headerlink" href="#the-sommerfeld-radiation-condition" title="Link to this heading">#</a></h3>
+<div class="admonition-definition admonition">
+<p class="admonition-title">Definition</p>
+<p>A solution <span class="math notranslate nohighlight">\(u^s\)</span> of the Helmholtz equation in <span class="math notranslate nohighlight">\(\Omega^c\subset\mathbb R^d\)</span> satisfies the <strong>Sommerfeld radiation condition</strong> if</p>
+<div class="math notranslate nohighlight">
+\[
+\lim_{r\to\infty}r^{(d-1)/2}
+\left(\frac{\partial u^s}{\partial r}-ik u^s\right)=0,
+\]</div>
+<p>uniformly in the angular direction, where <span class="math notranslate nohighlight">\(r=|x|\)</span>.</p>
+</div>
+<p>In <span class="math notranslate nohighlight">\(d=2\)</span>, the factor is <span class="math notranslate nohighlight">\(\sqrt r\)</span>. A typical outgoing wave has the form <span class="math notranslate nohighlight">\(u^s\sim r^{-1/2}e^{ikr}\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial u^s}{\partial r}-iku^s=O(r^{-3/2}),
+\]</div>
+<p>and the radiation condition is satisfied. An incoming wave with phase <span class="math notranslate nohighlight">\(e^{-ikr}\)</span> does not satisfy it. This is what makes the exterior Helmholtz problem physically meaningful as a model of waves emitted or scattered by an object.</p>
+</section>
+<section id="scattering-an-incident-plane-wave">
+<h3>15.6.2 Scattering an incident plane wave<a class="headerlink" href="#scattering-an-incident-plane-wave" title="Link to this heading">#</a></h3>
+<p>Suppose a prescribed <strong>incident wave</strong> travels toward an obstacle. A plane wave with propagation direction <span class="math notranslate nohighlight">\(\hat n_i\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[
+u^i(x)=e^{ik\hat n_i\cdot x},\qquad |\hat n_i|=1.
+\]</div>
+<p>It solves <span class="math notranslate nohighlight">\((\Delta+k^2)u^i=0\)</span> in free space. The obstacle produces a <strong>scattered wave</strong> <span class="math notranslate nohighlight">\(u^s\)</span>, and the total wave is</p>
+<div class="math notranslate nohighlight">
+\[
+u=u^i+u^s.
+\]</div>
+<p>For a sound-soft (Dirichlet) obstacle, the total field vanishes on its surface:</p>
+<div class="math notranslate nohighlight">
+\[
+u|_{\partial\Omega}=0.
+\]</div>
+<p>Consequently, the scattered field satisfies the boundary condition</p>
+<div class="math notranslate nohighlight">
+\[
+u^s|_{\partial\Omega}=-u^i|_{\partial\Omega}.
+\]</div>
+<p>The incident plane wave itself is not outgoing with respect to the obstacle, but the scattered wave must satisfy the Sommerfeld radiation condition. We have therefore reduced the scattering problem to an exterior Helmholtz BVP with known boundary data and a specified condition at infinity.</p>
+<p>As with Laplace problems, one can seek <span class="math notranslate nohighlight">\(u^s\)</span> as a layer potential and solve a BIE for a boundary density. The same caveat applies: a uniquely solvable BVP does <strong>not</strong> guarantee that every possible layer-potential formulation is invertible. A carefully chosen representation is essential.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="BIEs_3_grf_jr.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">14. BIEs III: Green’s representation formula and jump relations</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-interior-dirichlet-problem-a-workflow">15.1 The interior Dirichlet problem: a workflow</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-the-slp">15.1.1 Try the SLP</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-the-dlp">15.1.2 Try the DLP</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nystrom-discretization">15.1.3 Nystrom discretization</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-interior-neumann-problem">15.2 The interior Neumann problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility-and-uniqueness-up-to-a-constant">15.2.1 Compatibility and uniqueness up to a constant</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-second-kind-bie-using-the-single-layer-potential">15.2.2 A second-kind BIE using the single-layer potential</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-one-dimensional-nullspace">15.2.3 The one-dimensional nullspace</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indirect-and-direct-boundary-integral-equations">15.3 Indirect and direct boundary integral equations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-direct-equation-for-neumann-data">15.3.1 A direct equation for Neumann data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exterior-laplace-problems">15.4 Exterior Laplace problems</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#turning-the-exterior-into-an-interior-problem">15.4.1 Turning the exterior into an interior problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-indirect-equation-that-is-not-invertible">15.4.2 An indirect equation that is not invertible</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-fredholm-alternative-and-a-modification">15.4.3 The Fredholm alternative and a modification</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-helmholtz-equation">15.5 The Helmholtz equation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interior-resonances">15.5.1 Interior resonances</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-outgoing-fundamental-solution-in-two-dimensions">15.5.2 The outgoing fundamental solution in two dimensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#near-field-and-far-field-behavior">15.5.3 Near-field and far-field behavior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-do-hankel-functions-appear">15.5.4 Why do Hankel functions appear?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-illustration-an-outgoing-cylindrical-wave">15.5.5 Numerical illustration: an outgoing cylindrical wave</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exterior-helmholtz-problems-and-scattering">15.6 Exterior Helmholtz problems and scattering</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sommerfeld-radiation-condition">15.6.1 The Sommerfeld radiation condition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scattering-an-incident-plane-wave">15.6.2 Scattering an incident plane wave</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Fruzsina Julia Agocs
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

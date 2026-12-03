@@ -197,6 +197,7 @@
 <li class="toctree-l1"><a class="reference internal" href="BIEs_1_introduction_nystrom.html">12. BIEs I: Introduction and Nystrom discretization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="BIEs_2_compactness_laplace.html">13. BIEs II: Compactness and the Laplace equation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="BIEs_3_grf_jr.html">14. BIEs III: Green’s representation formula and jump relations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="BIEs_4_solving_BVPs.html">15. BIEs IV: Solving BVPs</a></li>
 </ul>
 
     </div>
@@ -444,8 +445,8 @@ document.write(`
 <section id="recap">
 <h2>8.1 Recap<a class="headerlink" href="#recap" title="Link to this heading">#</a></h2>
 <p>Numerical libraries have plenty of methods for solving initial value problems, which they usually ask for in the standard form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-74d9e016-b6e2-484d-9f09-a7de1cbfc3a4">
-<span class="eqno">(8)<a class="headerlink" href="#equation-74d9e016-b6e2-484d-9f09-a7de1cbfc3a4" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4bcc1cf5-c49e-4af0-8d03-f94ceb6aeca7">
+<span class="eqno">(8)<a class="headerlink" href="#equation-4bcc1cf5-c49e-4af0-8d03-f94ceb6aeca7" title="Permalink to this equation">#</a></span>\[\begin{align}
 \mathbf{u}'(t) &amp;= f(\mathbf{u}(t)), \quad t \in [a, b], \\
 \mathbf{u}(a) &amp;= \mathbf{u}_0,
 \end{align}\]</div>
@@ -577,8 +578,8 @@ We see that as we try to match more and more terms in the Taylor expansion, more
 
 (Check this yourself!)</p>
 <p>More generally, we can match even more terms in <span class="math notranslate nohighlight">\(u\)</span>’s Taylor expansion by making several intermediate <span class="math notranslate nohighlight">\(f\)</span>-evaluations. These intermediate evaluations constitute <strong>stages</strong> of a Runge–Kutta method. For <span class="math notranslate nohighlight">\(s\)</span> stages, the forecasting step can be summarized as (note that I’ll write <span class="math notranslate nohighlight">\(u_i := u(t_i)\)</span>)</p>
-<div class="amsmath math notranslate nohighlight" id="equation-705fb5a2-aa3d-42de-82e4-38fc0359191d">
-<span class="eqno">(9)<a class="headerlink" href="#equation-705fb5a2-aa3d-42de-82e4-38fc0359191d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f2019636-9118-46be-88ee-fc896d792898">
+<span class="eqno">(9)<a class="headerlink" href="#equation-f2019636-9118-46be-88ee-fc896d792898" title="Permalink to this equation">#</a></span>\[\begin{align}
 &amp;k_1 = hf(t_i, u_i),\\
 &amp;k_2 = hf(t_i + c_1h, u_i + a_{11}k_1 + a_{12}k_2 + \ldots + a_{1s}k_s),\\
 &amp;\vdots \\

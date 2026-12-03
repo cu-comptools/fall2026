@@ -23,6 +23,7 @@ chapters:
 - file: BIEs_1_introduction_nystrom
 - file: BIEs_2_compactness_laplace
 - file: BIEs_3_grf_jr
+- file: BIEs_4_solving_BVPs
 # - file: github
 # - file: poly_interp
 # - file: poly_interp2

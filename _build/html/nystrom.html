@@ -197,6 +197,7 @@
 <li class="toctree-l1"><a class="reference internal" href="BIEs_1_introduction_nystrom.html">12. BIEs I: Introduction and Nystrom discretization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="BIEs_2_compactness_laplace.html">13. BIEs II: Compactness and the Laplace equation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="BIEs_3_grf_jr.html">14. BIEs III: Green’s representation formula and jump relations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="BIEs_4_solving_BVPs.html">15. BIEs IV: Solving BVPs</a></li>
 </ul>
 
     </div>
@@ -458,16 +459,16 @@ document.write(`
 \[ p(x) = \sum_{k = 0}^{n}a_k x^k, \]</div>
 
 so that the function evaluations become constraints</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2eebb4b7-9930-478d-9f8b-4278f39e5904">
-<span class="eqno">()<a class="headerlink" href="#equation-2eebb4b7-9930-478d-9f8b-4278f39e5904" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9175019d-3144-47f4-8f27-7f274d2ff391">
+<span class="eqno">()<a class="headerlink" href="#equation-9175019d-3144-47f4-8f27-7f274d2ff391" title="Permalink to this equation">#</a></span>\[\begin{align}
 p(x_0) &amp;= a_0 + a_1 x_0 + a_2 x_0^2 + \ldots + a_n x_0^n = y_0,\\
 p(x_1) &amp;= a_0 + a_1 x_1 + a_2 x_1^2 + \ldots + a_n x_1^n = y_1,\\
 \vdots &amp;\vphantom{=}\\
 p(x_n) &amp;= a_0 + a_1 x_n + a_2 x_n^2 + \ldots + a_n x_n^n = y_n.
 \end{align}\]</div>
 <p>This can be rewritten rather compactly as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-bf248de1-f303-4225-9fe7-563a3b1ba862">
-<span class="eqno">()<a class="headerlink" href="#equation-bf248de1-f303-4225-9fe7-563a3b1ba862" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-676b9dd7-e68c-4f2b-b598-ae88b7d9b003">
+<span class="eqno">()<a class="headerlink" href="#equation-676b9dd7-e68c-4f2b-b598-ae88b7d9b003" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \begin{bmatrix}
 1 &amp; x_0 &amp; x_0^2 &amp; \ldots &amp; x_0^n \\
 1 &amp; x_1 &amp; x_1^2 &amp; \ldots &amp; x_1^n \\
@@ -719,7 +720,7 @@ Now try some other functions that require higher-order interpolation either beca
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/7ee333e10323c8752ba514e5a5d3959ff9fcbc722bf6bfa094c0be64e6d93890.png" src="_images/7ee333e10323c8752ba514e5a5d3959ff9fcbc722bf6bfa094c0be64e6d93890.png" />
+<img alt="_images/7518e9381d3ca00644df6cff8628a95557ddc973836c266d15083dc3043c9aca.png" src="_images/7518e9381d3ca00644df6cff8628a95557ddc973836c266d15083dc3043c9aca.png" />
 </div>
 </div>
 <div class="admonition-question admonition">
@@ -821,7 +822,7 @@ Therefore,</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/24963f9267d9bc695edae8b115d74b66438a5fe87de298c65f61ccc882b44732.png" src="_images/24963f9267d9bc695edae8b115d74b66438a5fe87de298c65f61ccc882b44732.png" />
+<img alt="_images/f7230b200b20d71be67a1df9891b6e92cc623a558c6cb455a41db1e6e992cb57.png" src="_images/f7230b200b20d71be67a1df9891b6e92cc623a558c6cb455a41db1e6e992cb57.png" />
 </div>
 </div>
 </section>

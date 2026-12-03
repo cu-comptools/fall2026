@@ -197,6 +197,7 @@
 <li class="toctree-l1"><a class="reference internal" href="BIEs_1_introduction_nystrom.html">12. BIEs I: Introduction and Nystrom discretization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="BIEs_2_compactness_laplace.html">13. BIEs II: Compactness and the Laplace equation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="BIEs_3_grf_jr.html">14. BIEs III: Green’s representation formula and jump relations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="BIEs_4_solving_BVPs.html">15. BIEs IV: Solving BVPs</a></li>
 </ul>
 
     </div>
@@ -471,8 +472,8 @@ u'(a) &amp;= u'_0.\end{split}\]</div>
 </div>
 </details>
 </div>
-<div class="amsmath math notranslate nohighlight" id="equation-cc08059f-285c-4ee2-af2a-50038b1cfee4">
-<span class="eqno">(11)<a class="headerlink" href="#equation-cc08059f-285c-4ee2-af2a-50038b1cfee4" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9f5b6a79-e87c-466a-b1a0-3c78a1c7005e">
+<span class="eqno">(11)<a class="headerlink" href="#equation-9f5b6a79-e87c-466a-b1a0-3c78a1c7005e" title="Permalink to this equation">#</a></span>\[\begin{align}
 u'' + \omega_0^2u &amp;= 0 \quad t \in [-1, 1]\\
 u(-1) &amp;= 1, \\
 u'(-1) &amp;= 0.
@@ -512,7 +513,7 @@ u'(-1) &amp;= 0.
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/4935d01d5ef38257a5b1b142f16b60e0583b7239e407b64ed6356efa194d5bdf.png" src="_images/4935d01d5ef38257a5b1b142f16b60e0583b7239e407b64ed6356efa194d5bdf.png" />
+<img alt="_images/e1eef3f1b1fdfd9fc46e142622f1bc3d06ada48144e9ff6e2b057b7b89c3eddf.png" src="_images/e1eef3f1b1fdfd9fc46e142622f1bc3d06ada48144e9ff6e2b057b7b89c3eddf.png" />
 </div>
 </div>
 <p>As expected, the runtime of <code class="docutils literal notranslate"><span class="pre">scipy</span></code>’s default Runge-Kutta solver scales as <span class="math notranslate nohighlight">\(\mathcal{O}(\omega)\)</span>.</p>
@@ -550,11 +551,11 @@ u'(-1) &amp;= 0.
 <div class="cell_output docutils container">
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;&gt;:13: SyntaxWarning: invalid escape sequence &#39;\o&#39;
 &lt;&gt;:13: SyntaxWarning: invalid escape sequence &#39;\o&#39;
-/tmp/ipykernel_2963763/4246866310.py:13: SyntaxWarning: invalid escape sequence &#39;\o&#39;
+/tmp/ipykernel_2978751/4246866310.py:13: SyntaxWarning: invalid escape sequence &#39;\o&#39;
   plt.xlabel(&quot;$\omega$&quot;)
 </pre></div>
 </div>
-<img alt="_images/090b1cb1ec9c6781407ddc0cb024aaaf9117f4e3e523639980640dfdf8d49fe3.png" src="_images/090b1cb1ec9c6781407ddc0cb024aaaf9117f4e3e523639980640dfdf8d49fe3.png" />
+<img alt="_images/a8c4ffc65c0412efadaa7288ad92509dc01ca3bf584c63bf71d2a0895c70d89b.png" src="_images/a8c4ffc65c0412efadaa7288ad92509dc01ca3bf584c63bf71d2a0895c70d89b.png" />
 </div>
 </div>
 <p>Something weird is going on at small values of <span class="math notranslate nohighlight">\(\omega\)</span>. The runtime of <code class="docutils literal notranslate"><span class="pre">time.time()</span></code> itself and other things (e.g. other things running inside a notebook, initialization, etc.) will add to the overall runtime, and may be significant relative to that of the code you want to measure. It’s important to reduce this noise by averaging to get an accurate measurement.</p>
@@ -668,9 +669,9 @@ Solvers will need the following three components to work:</p>
 &lt;&gt;:18: SyntaxWarning: invalid escape sequence &#39;\m&#39;
 &lt;&gt;:17: SyntaxWarning: invalid escape sequence &#39;\o&#39;
 &lt;&gt;:18: SyntaxWarning: invalid escape sequence &#39;\m&#39;
-/tmp/ipykernel_2963763/3941512404.py:17: SyntaxWarning: invalid escape sequence &#39;\o&#39;
+/tmp/ipykernel_2978751/3941512404.py:17: SyntaxWarning: invalid escape sequence &#39;\o&#39;
   plt.ylabel(&quot;$x(t) - i\omega_0$&quot;)
-/tmp/ipykernel_2963763/3941512404.py:18: SyntaxWarning: invalid escape sequence &#39;\m&#39;
+/tmp/ipykernel_2978751/3941512404.py:18: SyntaxWarning: invalid escape sequence &#39;\m&#39;
   leg = ax.legend([ls], [&#39;$\mathrm{Im}(\\alpha) \in \{ 0, 1, \ldots, 10\}$&#39;],
 </pre></div>
 </div>
@@ -720,8 +721,8 @@ Solvers will need the following three components to work:</p>
 \[R[u](t) = u'' + \omega^2 u = (x' + x^2 + \omega^2)u = R[x]u,\]</div>
 <p>therefore <span class="math notranslate nohighlight">\(R[x] = R[u]/u\)</span>. We need to find how this quantity depends on the width of the interval we apply the defect correction to (the stepsize). Unlike the local truncation error of Runge-Kutta methods, this is not a simple <span class="math notranslate nohighlight">\(\Delta = \mathcal{O}(h^{p+1})\)</span>-type relationship.</p>
 <p>To get an idea of how the residual decreases during iterations of the Riccati defect correction, let’s inspect the first couple terms in the series and their residual:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-41373410-d842-4f1b-aa9d-977522b52854">
-<span class="eqno">(13)<a class="headerlink" href="#equation-41373410-d842-4f1b-aa9d-977522b52854" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a2db386c-1e09-4a15-a6c8-36d134dd96e3">
+<span class="eqno">(13)<a class="headerlink" href="#equation-a2db386c-1e09-4a15-a6c8-36d134dd96e3" title="Permalink to this equation">#</a></span>\[\begin{align}
 x_0 &amp;= i\omega, \quad  &amp;&amp;R[x_0] = i\omega' = \mathcal{O}(\omega), \\
 x_1 &amp;= i\omega - \frac{\omega'}{2\omega}, \quad &amp;&amp;R[x_1] = \frac{3(\omega')^2}{4\omega^2} - \frac{\omega''}{2\omega} = \mathcal{O}(1).
 \end{align}\]</div>
@@ -733,8 +734,8 @@ x_1 &amp;= i\omega - \frac{\omega'}{2\omega}, \quad &amp;&amp;R[x_1] = \frac{3(\
 <div class="hint admonition">
 <p class="admonition-title">Theorem</p>
 <p>Fix <span class="math notranslate nohighlight">\(t \in \mathbb{R}\)</span>. Let <span class="math notranslate nohighlight">\(\omega\)</span> be analytic in the closed disc <span class="math notranslate nohighlight">\(B_\rho(t) := \{ z \in \mathbb{C}: |z - t| \leq \rho\}\)</span> for some <span class="math notranslate nohighlight">\(\rho &gt; 0\)</span> with bounds</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d14b6d15-3a0e-47e3-8fb7-195de2f73781">
-<span class="eqno">(14)<a class="headerlink" href="#equation-d14b6d15-3a0e-47e3-8fb7-195de2f73781" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-0775c037-1561-43e4-b5dc-9cdddfdeda96">
+<span class="eqno">(14)<a class="headerlink" href="#equation-0775c037-1561-43e4-b5dc-9cdddfdeda96" title="Permalink to this equation">#</a></span>\[\begin{align}
 \eta_1 \leq &amp;|\omega(z)| \leq \eta_2, \\
 &amp;|\omega'(z)| \leq \eta_3 \leq \frac{\eta_1^2}{18}.
 \end{align}\]</div>
@@ -789,8 +790,8 @@ R_{j+1} &amp;= x_{j+1}' + x^2_{j+1} + \omega^2 \nonumber \\
 <div class="math notranslate nohighlight">
 \[ f'(z) = \frac{1}{2\pi i} \int_{|\xi - t| = \rho_j}\frac{f(\xi)\mathrm{d}\xi}{(\xi - z)^2}, \quad z \in B_{j+1}. \]</div>
 <p>Instead of naively bounding the integrand, we’ll write it in terms of a known integral (which will give a tighter bound),</p>
-<div class="amsmath math notranslate nohighlight" id="equation-81d24193-1baf-4565-8701-5f7acada332a">
-<span class="eqno">(16)<a class="headerlink" href="#equation-81d24193-1baf-4565-8701-5f7acada332a" title="Permalink to this equation">#</a></span>\[\begin{align} 
+<div class="amsmath math notranslate nohighlight" id="equation-f64ed49a-8d85-45ac-8132-1b8d9e798058">
+<span class="eqno">(16)<a class="headerlink" href="#equation-f64ed49a-8d85-45ac-8132-1b8d9e798058" title="Permalink to this equation">#</a></span>\[\begin{align} 
 |f'(z)| &amp;\leq \frac{||f||_j}{2\pi}\int_{|\xi - t| = \rho_j} \frac{|\mathrm{d}\xi|}{|\xi - z|^2} \\
 &amp; = \frac{||f||_j}{2\pi}\int_{0}^{2\pi} \frac{\rho_j\mathrm{d}\theta}{|z|^2 + \rho_j^2 - 2|z|\rho_j \cos\theta},
 \end{align}\]</div>
@@ -798,16 +799,16 @@ R_{j+1} &amp;= x_{j+1}' + x^2_{j+1} + \omega^2 \nonumber \\
 <div class="math notranslate nohighlight">
 \[ \int{0}^{2\pi} \frac{\mathrm{d}\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}} \]</div>
 <p>with <span class="math notranslate nohighlight">\(a = |z|^2 + \rho_j^2\)</span>, <span class="math notranslate nohighlight">\(b = -2|z|\rho_j\)</span>. Now noticing that the case <span class="math notranslate nohighlight">\(|z| = \rho_j\)</span> bounds all others,  we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a61fdaf5-ed5f-45a3-af24-2b2905c4dce0">
-<span class="eqno">(17)<a class="headerlink" href="#equation-a61fdaf5-ed5f-45a3-af24-2b2905c4dce0" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-cf5bdfcf-7551-489c-ae1c-5f1b051be2f4">
+<span class="eqno">(17)<a class="headerlink" href="#equation-cf5bdfcf-7551-489c-ae1c-5f1b051be2f4" title="Permalink to this equation">#</a></span>\[\begin{align}
 ||f||_{j+1} &amp;\leq \frac{||f||_j}{2\pi}\frac{2\pi \rho_j}{\rho_j^2 - \rho_{j+1}^2} \\
 &amp;= \frac{||f||_j}{\rho}\frac{k(k-j)}{2k - 2j - 1} = \frac{||f||_j}{\rho}k\left[ \frac{1}{2} + \frac{1}{2(2k - 2j - 1)} \right] \\
 &amp;\leq \frac{k}{\rho}||f||_j,
 \end{align}\]</div>
 <p>where we made use of <span class="math notranslate nohighlight">\(\rho_j = (1 - \tfrac{j}{k})\rho\)</span>.</p>
 <p>The next step is to prove the following two statements by induction, given that <span class="math notranslate nohighlight">\(x_l\)</span>, <span class="math notranslate nohighlight">\(R_l\)</span> are analytic in <span class="math notranslate nohighlight">\(B_j\)</span> for all <span class="math notranslate nohighlight">\(0 \leq l \leq j\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-64ec8ba7-30ae-4a1b-a91d-3749ebc9e0f1">
-<span class="eqno">(18)<a class="headerlink" href="#equation-64ec8ba7-30ae-4a1b-a91d-3749ebc9e0f1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f3dd43c1-8eb2-4d6d-aeda-132ba2891388">
+<span class="eqno">(18)<a class="headerlink" href="#equation-f3dd43c1-8eb2-4d6d-aeda-132ba2891388" title="Permalink to this equation">#</a></span>\[\begin{align}
 \tilde{\eta}_1 \leq &amp;|x_l| \leq \tilde{\eta}_2 \quad &amp;&amp;\text{in } B_j,\\
 &amp; |R_l| \leq \eta_3 r^l \quad &amp;&amp;\text{in } B_j, \text{for all } 0 \leq l \leq j.
 \end{align}\]</div>
@@ -921,9 +922,9 @@ Sometimes these only surface when we implement a method, so let’s try doing th
 &lt;&gt;:32: SyntaxWarning: invalid escape sequence &#39;\m&#39;
 &lt;&gt;:30: SyntaxWarning: invalid escape sequence &#39;\o&#39;
 &lt;&gt;:32: SyntaxWarning: invalid escape sequence &#39;\m&#39;
-/tmp/ipykernel_2963763/1655584016.py:30: SyntaxWarning: invalid escape sequence &#39;\o&#39;
+/tmp/ipykernel_2978751/1655584016.py:30: SyntaxWarning: invalid escape sequence &#39;\o&#39;
   plt.semilogy(range(k+1), errs, marker = symbols[i], label = &#39;$\omega_{\mathrm{max}} =&#39; + &#39;{}&#39;.format(m) + &#39;$&#39;)
-/tmp/ipykernel_2963763/1655584016.py:32: SyntaxWarning: invalid escape sequence &#39;\m&#39;
+/tmp/ipykernel_2978751/1655584016.py:32: SyntaxWarning: invalid escape sequence &#39;\m&#39;
   plt.ylabel(&quot;Maximum residual over interval, $\max_{t \in [0, 0.5]}R[x_j](t)$&quot;)
 </pre></div>
 </div>
@@ -948,8 +949,8 @@ Sometimes these only surface when we implement a method, so let’s try doing th
 </div>
 <p>In the above code, the lambda (in-line function)</p>
 <p>gets called repeatedly. The first few calls will look like this:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ea8b3b2d-2fd4-44be-b9af-97538f8d07e2">
-<span class="eqno">(19)<a class="headerlink" href="#equation-ea8b3b2d-2fd4-44be-b9af-97538f8d07e2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-cebb7f23-abd1-4106-9574-54e863c477fe">
+<span class="eqno">(19)<a class="headerlink" href="#equation-cebb7f23-abd1-4106-9574-54e863c477fe" title="Permalink to this equation">#</a></span>\[\begin{align}
 R[x_0] &amp;= i\omega' - \omega^2 + \omega^2,
 R[x_1] &amp;= \left( i\omega' - \frac{\omega'}{2\omega}\right)' + \left( i\omega' - \frac{\omega'}{2\omega}\right)^2 + \omega^2,
 \end{align}\]</div>
@@ -1012,9 +1013,9 @@ R[x_1] &amp;= \left( i\omega' - \frac{\omega'}{2\omega}\right)' + \left( i\omega
 &lt;&gt;:34: SyntaxWarning: invalid escape sequence &#39;\m&#39;
 &lt;&gt;:32: SyntaxWarning: invalid escape sequence &#39;\o&#39;
 &lt;&gt;:34: SyntaxWarning: invalid escape sequence &#39;\m&#39;
-/tmp/ipykernel_2963763/777035567.py:32: SyntaxWarning: invalid escape sequence &#39;\o&#39;
+/tmp/ipykernel_2978751/777035567.py:32: SyntaxWarning: invalid escape sequence &#39;\o&#39;
   plt.semilogy(range(k+1), errs, marker = symbols[i], label = &#39;$\omega_{\mathrm{max}} =&#39; + &#39;{}&#39;.format(m) + &#39;$&#39;)
-/tmp/ipykernel_2963763/777035567.py:34: SyntaxWarning: invalid escape sequence &#39;\m&#39;
+/tmp/ipykernel_2978751/777035567.py:34: SyntaxWarning: invalid escape sequence &#39;\m&#39;
   plt.ylabel(&quot;Maximum residual over interval, $\max_{t \in [0, 0.5]}R[x_j](t)$&quot;)
 </pre></div>
 </div>
